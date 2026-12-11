@@ -4,6 +4,12 @@ A fixed all-edge erasure–Petz generator repairs disturbances of an unrestricte
 
 [Research report (PDF)](report/recovery.pdf) · [Derivation (LaTeX)](report/recovery.tex) · [Numerical results and figures](results.md) · [Data guide](data/README.md) · [Sampling supplement](report/sampling.md)
 
+## Matched finite-radius experiment
+
+At equal noise rates 0.02 and 0.20, we ran both a coherent single-edge rotation and a 30% bit flip on sizes 8, 12 and 16 at every radius from one to four. At `L=16, p=0.02, r=4, t=16`, the rotation and undisturbed inputs have evolved to within 0.0487 of one another. The perturbed state is still at least 0.5050 from the target, and the target-initialized run has drifted by at least 0.5536. These are simultaneous global trace-distance limits. At low noise, all four radii fail a target tolerance of 0.05 on sizes 12 and 16. The measured minimum remains censored, so the data cannot select a logarithmic size law.
+
+[Buffer-radius study (PDF)](report/buffer_radius_study.pdf) · [Recovery error](figures/buffer_time_recovery.pdf) · [Stationary-input drift](figures/buffer_time_drift.pdf) · [Isolated disturbance](figures/buffer_time_disturbance.pdf) · [Global distance intervals](data/buffer_distance_limits.csv) · [Radius decisions](data/buffer_radius_thresholds.csv)
+
 **Three measurements illustrate the distinction.**
 
 - At size 4 and asymmetric noise `(0.5, 0.02)`, an exact horizontal reset disturbance reached trace distance 0.000093 by time 8. The radius-one bath, started at equilibrium, had drifted to 0.752.
@@ -23,6 +29,9 @@ python -m pip install -r requirements.txt
 bash scripts/reproduce.sh smoke
 bash scripts/reproduce.sh plots
 bash scripts/reproduce.sh full
+bash scripts/reproduce_buffer_grid.sh plots
+bash scripts/reproduce_buffer_grid.sh full
+tectonic report/buffer_radius_study.tex
 tectonic report/recovery.tex
 ```
 
@@ -34,4 +43,4 @@ The [probability oracle](src/oracle.py) supports positive strip contraction and 
 
 The derivations identify their inputs from the three dated Petz project notes. The RBIM implementation follows the published even-subgraph and torus-sign conventions and independently resolves the hidden homology. Related local high- and low-temperature Pfaffian source was inspected. All repository implementations were written for this study. [Huang, Sang, Wang and Zou, Appendix C](https://arxiv.org/pdf/2610.41926) · [Li, Firanko and Hsieh, Section III D](https://arxiv.org/pdf/2605.00088)
 
-Completed sizes depend on the observable. Deterministic full-state distances reach size 4 under exact reductions, exact trajectory observables reach size 6, buffered local observables reach size 12 and static CMI reaches size 32. Long-time global distance for general noise on large tori and a uniform LL spatial-mixing proof remain open.
+Completed sizes depend on the observable. Deterministic full-state distances reach size 4 under exact reductions, exact trajectory observables reach size 6, matched global bounds under buffered dynamics reach size 16, and static CMI reaches size 32. Several radius-four global intervals still straddle 0.05. Uniform low-noise spatial decay and the size dependence of the smallest successful buffer remain open.

@@ -1,0 +1,577 @@
+channel,p,L,tolerance,times,requirement,radius_statuses,least_not_excluded,smallest_certified
+rotation,0.02,8,0.05,4 8,target,fail fail fail open,4,
+rotation,0.02,8,0.05,4 8,disturbance,open open open open,1,
+rotation,0.02,8,0.05,4 8,all,fail fail fail open,4,
+rotation,0.02,8,0.05,8 16,target,fail fail fail open,4,
+rotation,0.02,8,0.05,8 16,disturbance,open open open pass,1,4
+rotation,0.02,8,0.05,8 16,all,fail fail fail open,4,
+rotation,0.02,8,0.05,4 8 16,target,fail fail fail open,4,
+rotation,0.02,8,0.05,4 8 16,disturbance,open open open open,1,
+rotation,0.02,8,0.05,4 8 16,all,fail fail fail open,4,
+rotation,0.02,8,0.05,16,target,fail fail fail open,4,
+rotation,0.02,8,0.05,16,disturbance,open open open pass,1,4
+rotation,0.02,8,0.05,16,all,fail fail fail open,4,
+rotation,0.02,8,0.1,4 8,target,fail fail fail open,4,
+rotation,0.02,8,0.1,4 8,disturbance,open open open pass,1,4
+rotation,0.02,8,0.1,4 8,all,fail fail fail open,4,
+rotation,0.02,8,0.1,8 16,target,fail fail fail open,4,
+rotation,0.02,8,0.1,8 16,disturbance,open open open pass,1,4
+rotation,0.02,8,0.1,8 16,all,fail fail fail open,4,
+rotation,0.02,8,0.1,4 8 16,target,fail fail fail open,4,
+rotation,0.02,8,0.1,4 8 16,disturbance,open open open pass,1,4
+rotation,0.02,8,0.1,4 8 16,all,fail fail fail open,4,
+rotation,0.02,8,0.1,16,target,fail fail fail open,4,
+rotation,0.02,8,0.1,16,disturbance,open open pass pass,1,3
+rotation,0.02,8,0.1,16,all,fail fail fail open,4,
+rotation,0.02,8,0.2,4 8,target,fail fail fail open,4,
+rotation,0.02,8,0.2,4 8,disturbance,open open pass pass,1,3
+rotation,0.02,8,0.2,4 8,all,fail fail fail open,4,
+rotation,0.02,8,0.2,8 16,target,fail fail fail open,4,
+rotation,0.02,8,0.2,8 16,disturbance,open open pass pass,1,3
+rotation,0.02,8,0.2,8 16,all,fail fail fail open,4,
+rotation,0.02,8,0.2,4 8 16,target,fail fail fail open,4,
+rotation,0.02,8,0.2,4 8 16,disturbance,open open pass pass,1,3
+rotation,0.02,8,0.2,4 8 16,all,fail fail fail open,4,
+rotation,0.02,8,0.2,16,target,fail fail fail open,4,
+rotation,0.02,8,0.2,16,disturbance,open open pass pass,1,3
+rotation,0.02,8,0.2,16,all,fail fail fail open,4,
+rotation,0.02,8,0.25,4 8,target,fail fail fail pass,4,4
+rotation,0.02,8,0.25,4 8,disturbance,open open pass pass,1,3
+rotation,0.02,8,0.25,4 8,all,fail fail fail pass,4,4
+rotation,0.02,8,0.25,8 16,target,fail fail fail open,4,
+rotation,0.02,8,0.25,8 16,disturbance,open open pass pass,1,3
+rotation,0.02,8,0.25,8 16,all,fail fail fail open,4,
+rotation,0.02,8,0.25,4 8 16,target,fail fail fail open,4,
+rotation,0.02,8,0.25,4 8 16,disturbance,open open pass pass,1,3
+rotation,0.02,8,0.25,4 8 16,all,fail fail fail open,4,
+rotation,0.02,8,0.25,16,target,fail fail fail open,4,
+rotation,0.02,8,0.25,16,disturbance,open open pass pass,1,3
+rotation,0.02,8,0.25,16,all,fail fail fail open,4,
+rotation,0.02,12,0.05,4 8,target,fail fail fail fail,>4,
+rotation,0.02,12,0.05,4 8,disturbance,open open open open,1,
+rotation,0.02,12,0.05,4 8,all,fail fail fail fail,>4,
+rotation,0.02,12,0.05,8 16,target,fail fail fail fail,>4,
+rotation,0.02,12,0.05,8 16,disturbance,open open open open,1,
+rotation,0.02,12,0.05,8 16,all,fail fail fail fail,>4,
+rotation,0.02,12,0.05,4 8 16,target,fail fail fail fail,>4,
+rotation,0.02,12,0.05,4 8 16,disturbance,open open open open,1,
+rotation,0.02,12,0.05,4 8 16,all,fail fail fail fail,>4,
+rotation,0.02,12,0.05,16,target,fail fail fail fail,>4,
+rotation,0.02,12,0.05,16,disturbance,open open open pass,1,4
+rotation,0.02,12,0.05,16,all,fail fail fail fail,>4,
+rotation,0.02,12,0.1,4 8,target,fail fail fail fail,>4,
+rotation,0.02,12,0.1,4 8,disturbance,open open open open,1,
+rotation,0.02,12,0.1,4 8,all,fail fail fail fail,>4,
+rotation,0.02,12,0.1,8 16,target,fail fail fail fail,>4,
+rotation,0.02,12,0.1,8 16,disturbance,open open open pass,1,4
+rotation,0.02,12,0.1,8 16,all,fail fail fail fail,>4,
+rotation,0.02,12,0.1,4 8 16,target,fail fail fail fail,>4,
+rotation,0.02,12,0.1,4 8 16,disturbance,open open open open,1,
+rotation,0.02,12,0.1,4 8 16,all,fail fail fail fail,>4,
+rotation,0.02,12,0.1,16,target,fail fail fail fail,>4,
+rotation,0.02,12,0.1,16,disturbance,open open open pass,1,4
+rotation,0.02,12,0.1,16,all,fail fail fail fail,>4,
+rotation,0.02,12,0.2,4 8,target,fail fail fail fail,>4,
+rotation,0.02,12,0.2,4 8,disturbance,open open pass pass,1,3
+rotation,0.02,12,0.2,4 8,all,fail fail fail fail,>4,
+rotation,0.02,12,0.2,8 16,target,fail fail fail fail,>4,
+rotation,0.02,12,0.2,8 16,disturbance,open open pass pass,1,3
+rotation,0.02,12,0.2,8 16,all,fail fail fail fail,>4,
+rotation,0.02,12,0.2,4 8 16,target,fail fail fail fail,>4,
+rotation,0.02,12,0.2,4 8 16,disturbance,open open pass pass,1,3
+rotation,0.02,12,0.2,4 8 16,all,fail fail fail fail,>4,
+rotation,0.02,12,0.2,16,target,fail fail fail fail,>4,
+rotation,0.02,12,0.2,16,disturbance,open open pass pass,1,3
+rotation,0.02,12,0.2,16,all,fail fail fail fail,>4,
+rotation,0.02,12,0.25,4 8,target,fail fail fail open,4,
+rotation,0.02,12,0.25,4 8,disturbance,open open pass pass,1,3
+rotation,0.02,12,0.25,4 8,all,fail fail fail open,4,
+rotation,0.02,12,0.25,8 16,target,fail fail fail fail,>4,
+rotation,0.02,12,0.25,8 16,disturbance,open open pass pass,1,3
+rotation,0.02,12,0.25,8 16,all,fail fail fail fail,>4,
+rotation,0.02,12,0.25,4 8 16,target,fail fail fail fail,>4,
+rotation,0.02,12,0.25,4 8 16,disturbance,open open pass pass,1,3
+rotation,0.02,12,0.25,4 8 16,all,fail fail fail fail,>4,
+rotation,0.02,12,0.25,16,target,fail fail fail fail,>4,
+rotation,0.02,12,0.25,16,disturbance,open open pass pass,1,3
+rotation,0.02,12,0.25,16,all,fail fail fail fail,>4,
+rotation,0.02,16,0.05,4 8,target,fail fail fail fail,>4,
+rotation,0.02,16,0.05,4 8,disturbance,open open open open,1,
+rotation,0.02,16,0.05,4 8,all,fail fail fail fail,>4,
+rotation,0.02,16,0.05,8 16,target,fail fail fail fail,>4,
+rotation,0.02,16,0.05,8 16,disturbance,open open open open,1,
+rotation,0.02,16,0.05,8 16,all,fail fail fail fail,>4,
+rotation,0.02,16,0.05,4 8 16,target,fail fail fail fail,>4,
+rotation,0.02,16,0.05,4 8 16,disturbance,open open open open,1,
+rotation,0.02,16,0.05,4 8 16,all,fail fail fail fail,>4,
+rotation,0.02,16,0.05,16,target,fail fail fail fail,>4,
+rotation,0.02,16,0.05,16,disturbance,open open open pass,1,4
+rotation,0.02,16,0.05,16,all,fail fail fail fail,>4,
+rotation,0.02,16,0.1,4 8,target,fail fail fail fail,>4,
+rotation,0.02,16,0.1,4 8,disturbance,open open open open,1,
+rotation,0.02,16,0.1,4 8,all,fail fail fail fail,>4,
+rotation,0.02,16,0.1,8 16,target,fail fail fail fail,>4,
+rotation,0.02,16,0.1,8 16,disturbance,open open open pass,1,4
+rotation,0.02,16,0.1,8 16,all,fail fail fail fail,>4,
+rotation,0.02,16,0.1,4 8 16,target,fail fail fail fail,>4,
+rotation,0.02,16,0.1,4 8 16,disturbance,open open open open,1,
+rotation,0.02,16,0.1,4 8 16,all,fail fail fail fail,>4,
+rotation,0.02,16,0.1,16,target,fail fail fail fail,>4,
+rotation,0.02,16,0.1,16,disturbance,open open open pass,1,4
+rotation,0.02,16,0.1,16,all,fail fail fail fail,>4,
+rotation,0.02,16,0.2,4 8,target,fail fail fail fail,>4,
+rotation,0.02,16,0.2,4 8,disturbance,open open pass pass,1,3
+rotation,0.02,16,0.2,4 8,all,fail fail fail fail,>4,
+rotation,0.02,16,0.2,8 16,target,fail fail fail fail,>4,
+rotation,0.02,16,0.2,8 16,disturbance,open open pass pass,1,3
+rotation,0.02,16,0.2,8 16,all,fail fail fail fail,>4,
+rotation,0.02,16,0.2,4 8 16,target,fail fail fail fail,>4,
+rotation,0.02,16,0.2,4 8 16,disturbance,open open pass pass,1,3
+rotation,0.02,16,0.2,4 8 16,all,fail fail fail fail,>4,
+rotation,0.02,16,0.2,16,target,fail fail fail fail,>4,
+rotation,0.02,16,0.2,16,disturbance,open open pass pass,1,3
+rotation,0.02,16,0.2,16,all,fail fail fail fail,>4,
+rotation,0.02,16,0.25,4 8,target,fail fail fail fail,>4,
+rotation,0.02,16,0.25,4 8,disturbance,open open pass pass,1,3
+rotation,0.02,16,0.25,4 8,all,fail fail fail fail,>4,
+rotation,0.02,16,0.25,8 16,target,fail fail fail fail,>4,
+rotation,0.02,16,0.25,8 16,disturbance,open open pass pass,1,3
+rotation,0.02,16,0.25,8 16,all,fail fail fail fail,>4,
+rotation,0.02,16,0.25,4 8 16,target,fail fail fail fail,>4,
+rotation,0.02,16,0.25,4 8 16,disturbance,open open pass pass,1,3
+rotation,0.02,16,0.25,4 8 16,all,fail fail fail fail,>4,
+rotation,0.02,16,0.25,16,target,fail fail fail fail,>4,
+rotation,0.02,16,0.25,16,disturbance,open open pass pass,1,3
+rotation,0.02,16,0.25,16,all,fail fail fail fail,>4,
+rotation,0.2,8,0.05,4 8,target,fail fail fail open,4,
+rotation,0.2,8,0.05,4 8,disturbance,pass open open pass,1,1
+rotation,0.2,8,0.05,4 8,all,fail fail fail open,4,
+rotation,0.2,8,0.05,8 16,target,fail fail open open,3,
+rotation,0.2,8,0.05,8 16,disturbance,pass pass pass pass,1,1
+rotation,0.2,8,0.05,8 16,all,fail fail open open,3,
+rotation,0.2,8,0.05,4 8 16,target,fail fail fail open,4,
+rotation,0.2,8,0.05,4 8 16,disturbance,pass open open pass,1,1
+rotation,0.2,8,0.05,4 8 16,all,fail fail fail open,4,
+rotation,0.2,8,0.05,16,target,fail open open open,2,
+rotation,0.2,8,0.05,16,disturbance,pass pass pass pass,1,1
+rotation,0.2,8,0.05,16,all,fail open open open,2,
+rotation,0.2,8,0.1,4 8,target,fail open open pass,2,4
+rotation,0.2,8,0.1,4 8,disturbance,pass pass pass pass,1,1
+rotation,0.2,8,0.1,4 8,all,fail open open pass,2,4
+rotation,0.2,8,0.1,8 16,target,fail open open open,2,
+rotation,0.2,8,0.1,8 16,disturbance,pass pass pass pass,1,1
+rotation,0.2,8,0.1,8 16,all,fail open open open,2,
+rotation,0.2,8,0.1,4 8 16,target,fail open open open,2,
+rotation,0.2,8,0.1,4 8 16,disturbance,pass pass pass pass,1,1
+rotation,0.2,8,0.1,4 8 16,all,fail open open open,2,
+rotation,0.2,8,0.1,16,target,open open open open,1,
+rotation,0.2,8,0.1,16,disturbance,pass pass pass pass,1,1
+rotation,0.2,8,0.1,16,all,open open open open,1,
+rotation,0.2,8,0.2,4 8,target,open open pass pass,1,3
+rotation,0.2,8,0.2,4 8,disturbance,pass pass pass pass,1,1
+rotation,0.2,8,0.2,4 8,all,open open pass pass,1,3
+rotation,0.2,8,0.2,8 16,target,open open open open,1,
+rotation,0.2,8,0.2,8 16,disturbance,pass pass pass pass,1,1
+rotation,0.2,8,0.2,8 16,all,open open open open,1,
+rotation,0.2,8,0.2,4 8 16,target,open open open open,1,
+rotation,0.2,8,0.2,4 8 16,disturbance,pass pass pass pass,1,1
+rotation,0.2,8,0.2,4 8 16,all,open open open open,1,
+rotation,0.2,8,0.2,16,target,open open open open,1,
+rotation,0.2,8,0.2,16,disturbance,pass pass pass pass,1,1
+rotation,0.2,8,0.2,16,all,open open open open,1,
+rotation,0.2,8,0.25,4 8,target,open open pass pass,1,3
+rotation,0.2,8,0.25,4 8,disturbance,pass pass pass pass,1,1
+rotation,0.2,8,0.25,4 8,all,open open pass pass,1,3
+rotation,0.2,8,0.25,8 16,target,open open open open,1,
+rotation,0.2,8,0.25,8 16,disturbance,pass pass pass pass,1,1
+rotation,0.2,8,0.25,8 16,all,open open open open,1,
+rotation,0.2,8,0.25,4 8 16,target,open open open open,1,
+rotation,0.2,8,0.25,4 8 16,disturbance,pass pass pass pass,1,1
+rotation,0.2,8,0.25,4 8 16,all,open open open open,1,
+rotation,0.2,8,0.25,16,target,open open open open,1,
+rotation,0.2,8,0.25,16,disturbance,pass pass pass pass,1,1
+rotation,0.2,8,0.25,16,all,open open open open,1,
+rotation,0.2,12,0.05,4 8,target,fail fail open open,3,
+rotation,0.2,12,0.05,4 8,disturbance,pass open open pass,1,1
+rotation,0.2,12,0.05,4 8,all,fail fail open open,3,
+rotation,0.2,12,0.05,8 16,target,fail fail open open,3,
+rotation,0.2,12,0.05,8 16,disturbance,pass pass pass pass,1,1
+rotation,0.2,12,0.05,8 16,all,fail fail open open,3,
+rotation,0.2,12,0.05,4 8 16,target,fail fail open open,3,
+rotation,0.2,12,0.05,4 8 16,disturbance,pass open open pass,1,1
+rotation,0.2,12,0.05,4 8 16,all,fail fail open open,3,
+rotation,0.2,12,0.05,16,target,fail open open open,2,
+rotation,0.2,12,0.05,16,disturbance,pass pass pass pass,1,1
+rotation,0.2,12,0.05,16,all,fail open open open,2,
+rotation,0.2,12,0.1,4 8,target,fail open open pass,2,4
+rotation,0.2,12,0.1,4 8,disturbance,pass pass pass pass,1,1
+rotation,0.2,12,0.1,4 8,all,fail open open pass,2,4
+rotation,0.2,12,0.1,8 16,target,fail open open open,2,
+rotation,0.2,12,0.1,8 16,disturbance,pass pass pass pass,1,1
+rotation,0.2,12,0.1,8 16,all,fail open open open,2,
+rotation,0.2,12,0.1,4 8 16,target,fail open open open,2,
+rotation,0.2,12,0.1,4 8 16,disturbance,pass pass pass pass,1,1
+rotation,0.2,12,0.1,4 8 16,all,fail open open open,2,
+rotation,0.2,12,0.1,16,target,fail open open open,2,
+rotation,0.2,12,0.1,16,disturbance,pass pass pass pass,1,1
+rotation,0.2,12,0.1,16,all,fail open open open,2,
+rotation,0.2,12,0.2,4 8,target,fail open open pass,2,4
+rotation,0.2,12,0.2,4 8,disturbance,pass pass pass pass,1,1
+rotation,0.2,12,0.2,4 8,all,fail open open pass,2,4
+rotation,0.2,12,0.2,8 16,target,fail open open open,2,
+rotation,0.2,12,0.2,8 16,disturbance,pass pass pass pass,1,1
+rotation,0.2,12,0.2,8 16,all,fail open open open,2,
+rotation,0.2,12,0.2,4 8 16,target,fail open open open,2,
+rotation,0.2,12,0.2,4 8 16,disturbance,pass pass pass pass,1,1
+rotation,0.2,12,0.2,4 8 16,all,fail open open open,2,
+rotation,0.2,12,0.2,16,target,fail open open open,2,
+rotation,0.2,12,0.2,16,disturbance,pass pass pass pass,1,1
+rotation,0.2,12,0.2,16,all,fail open open open,2,
+rotation,0.2,12,0.25,4 8,target,open open pass pass,1,3
+rotation,0.2,12,0.25,4 8,disturbance,pass pass pass pass,1,1
+rotation,0.2,12,0.25,4 8,all,open open pass pass,1,3
+rotation,0.2,12,0.25,8 16,target,open open open open,1,
+rotation,0.2,12,0.25,8 16,disturbance,pass pass pass pass,1,1
+rotation,0.2,12,0.25,8 16,all,open open open open,1,
+rotation,0.2,12,0.25,4 8 16,target,open open open open,1,
+rotation,0.2,12,0.25,4 8 16,disturbance,pass pass pass pass,1,1
+rotation,0.2,12,0.25,4 8 16,all,open open open open,1,
+rotation,0.2,12,0.25,16,target,open open open open,1,
+rotation,0.2,12,0.25,16,disturbance,pass pass pass pass,1,1
+rotation,0.2,12,0.25,16,all,open open open open,1,
+rotation,0.2,16,0.05,4 8,target,fail fail open open,3,
+rotation,0.2,16,0.05,4 8,disturbance,pass pass open pass,1,1
+rotation,0.2,16,0.05,4 8,all,fail fail open open,3,
+rotation,0.2,16,0.05,8 16,target,fail fail open open,3,
+rotation,0.2,16,0.05,8 16,disturbance,pass pass pass pass,1,1
+rotation,0.2,16,0.05,8 16,all,fail fail open open,3,
+rotation,0.2,16,0.05,4 8 16,target,fail fail open open,3,
+rotation,0.2,16,0.05,4 8 16,disturbance,pass pass open pass,1,1
+rotation,0.2,16,0.05,4 8 16,all,fail fail open open,3,
+rotation,0.2,16,0.05,16,target,fail open open open,2,
+rotation,0.2,16,0.05,16,disturbance,pass pass pass pass,1,1
+rotation,0.2,16,0.05,16,all,fail open open open,2,
+rotation,0.2,16,0.1,4 8,target,fail fail open open,3,
+rotation,0.2,16,0.1,4 8,disturbance,pass pass pass pass,1,1
+rotation,0.2,16,0.1,4 8,all,fail fail open open,3,
+rotation,0.2,16,0.1,8 16,target,fail fail open open,3,
+rotation,0.2,16,0.1,8 16,disturbance,pass pass pass pass,1,1
+rotation,0.2,16,0.1,8 16,all,fail fail open open,3,
+rotation,0.2,16,0.1,4 8 16,target,fail fail open open,3,
+rotation,0.2,16,0.1,4 8 16,disturbance,pass pass pass pass,1,1
+rotation,0.2,16,0.1,4 8 16,all,fail fail open open,3,
+rotation,0.2,16,0.1,16,target,fail open open open,2,
+rotation,0.2,16,0.1,16,disturbance,pass pass pass pass,1,1
+rotation,0.2,16,0.1,16,all,fail open open open,2,
+rotation,0.2,16,0.2,4 8,target,fail open open pass,2,4
+rotation,0.2,16,0.2,4 8,disturbance,pass pass pass pass,1,1
+rotation,0.2,16,0.2,4 8,all,fail open open pass,2,4
+rotation,0.2,16,0.2,8 16,target,fail open open open,2,
+rotation,0.2,16,0.2,8 16,disturbance,pass pass pass pass,1,1
+rotation,0.2,16,0.2,8 16,all,fail open open open,2,
+rotation,0.2,16,0.2,4 8 16,target,fail open open open,2,
+rotation,0.2,16,0.2,4 8 16,disturbance,pass pass pass pass,1,1
+rotation,0.2,16,0.2,4 8 16,all,fail open open open,2,
+rotation,0.2,16,0.2,16,target,fail open open open,2,
+rotation,0.2,16,0.2,16,disturbance,pass pass pass pass,1,1
+rotation,0.2,16,0.2,16,all,fail open open open,2,
+rotation,0.2,16,0.25,4 8,target,fail open open pass,2,4
+rotation,0.2,16,0.25,4 8,disturbance,pass pass pass pass,1,1
+rotation,0.2,16,0.25,4 8,all,fail open open pass,2,4
+rotation,0.2,16,0.25,8 16,target,fail open open open,2,
+rotation,0.2,16,0.25,8 16,disturbance,pass pass pass pass,1,1
+rotation,0.2,16,0.25,8 16,all,fail open open open,2,
+rotation,0.2,16,0.25,4 8 16,target,fail open open open,2,
+rotation,0.2,16,0.25,4 8 16,disturbance,pass pass pass pass,1,1
+rotation,0.2,16,0.25,4 8 16,all,fail open open open,2,
+rotation,0.2,16,0.25,16,target,fail open open open,2,
+rotation,0.2,16,0.25,16,disturbance,pass pass pass pass,1,1
+rotation,0.2,16,0.25,16,all,fail open open open,2,
+bitflip,0.02,8,0.05,4 8,target,fail fail fail open,4,
+bitflip,0.02,8,0.05,4 8,disturbance,open open open pass,1,4
+bitflip,0.02,8,0.05,4 8,all,fail fail fail open,4,
+bitflip,0.02,8,0.05,8 16,target,fail fail fail open,4,
+bitflip,0.02,8,0.05,8 16,disturbance,open open pass pass,1,3
+bitflip,0.02,8,0.05,8 16,all,fail fail fail open,4,
+bitflip,0.02,8,0.05,4 8 16,target,fail fail fail open,4,
+bitflip,0.02,8,0.05,4 8 16,disturbance,open open open pass,1,4
+bitflip,0.02,8,0.05,4 8 16,all,fail fail fail open,4,
+bitflip,0.02,8,0.05,16,target,fail fail fail open,4,
+bitflip,0.02,8,0.05,16,disturbance,open open pass pass,1,3
+bitflip,0.02,8,0.05,16,all,fail fail fail open,4,
+bitflip,0.02,8,0.1,4 8,target,fail fail fail open,4,
+bitflip,0.02,8,0.1,4 8,disturbance,open open pass pass,1,3
+bitflip,0.02,8,0.1,4 8,all,fail fail fail open,4,
+bitflip,0.02,8,0.1,8 16,target,fail fail fail open,4,
+bitflip,0.02,8,0.1,8 16,disturbance,open open pass pass,1,3
+bitflip,0.02,8,0.1,8 16,all,fail fail fail open,4,
+bitflip,0.02,8,0.1,4 8 16,target,fail fail fail open,4,
+bitflip,0.02,8,0.1,4 8 16,disturbance,open open pass pass,1,3
+bitflip,0.02,8,0.1,4 8 16,all,fail fail fail open,4,
+bitflip,0.02,8,0.1,16,target,fail fail fail open,4,
+bitflip,0.02,8,0.1,16,disturbance,open open pass pass,1,3
+bitflip,0.02,8,0.1,16,all,fail fail fail open,4,
+bitflip,0.02,8,0.2,4 8,target,fail fail fail open,4,
+bitflip,0.02,8,0.2,4 8,disturbance,pass pass pass pass,1,1
+bitflip,0.02,8,0.2,4 8,all,fail fail fail open,4,
+bitflip,0.02,8,0.2,8 16,target,fail fail fail open,4,
+bitflip,0.02,8,0.2,8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.02,8,0.2,8 16,all,fail fail fail open,4,
+bitflip,0.02,8,0.2,4 8 16,target,fail fail fail open,4,
+bitflip,0.02,8,0.2,4 8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.02,8,0.2,4 8 16,all,fail fail fail open,4,
+bitflip,0.02,8,0.2,16,target,fail fail fail open,4,
+bitflip,0.02,8,0.2,16,disturbance,pass pass pass pass,1,1
+bitflip,0.02,8,0.2,16,all,fail fail fail open,4,
+bitflip,0.02,8,0.25,4 8,target,fail fail fail pass,4,4
+bitflip,0.02,8,0.25,4 8,disturbance,pass pass pass pass,1,1
+bitflip,0.02,8,0.25,4 8,all,fail fail fail pass,4,4
+bitflip,0.02,8,0.25,8 16,target,fail fail fail open,4,
+bitflip,0.02,8,0.25,8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.02,8,0.25,8 16,all,fail fail fail open,4,
+bitflip,0.02,8,0.25,4 8 16,target,fail fail fail open,4,
+bitflip,0.02,8,0.25,4 8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.02,8,0.25,4 8 16,all,fail fail fail open,4,
+bitflip,0.02,8,0.25,16,target,fail fail fail open,4,
+bitflip,0.02,8,0.25,16,disturbance,pass pass pass pass,1,1
+bitflip,0.02,8,0.25,16,all,fail fail fail open,4,
+bitflip,0.02,12,0.05,4 8,target,fail fail fail fail,>4,
+bitflip,0.02,12,0.05,4 8,disturbance,open open open pass,1,4
+bitflip,0.02,12,0.05,4 8,all,fail fail fail fail,>4,
+bitflip,0.02,12,0.05,8 16,target,fail fail fail fail,>4,
+bitflip,0.02,12,0.05,8 16,disturbance,open open open pass,1,4
+bitflip,0.02,12,0.05,8 16,all,fail fail fail fail,>4,
+bitflip,0.02,12,0.05,4 8 16,target,fail fail fail fail,>4,
+bitflip,0.02,12,0.05,4 8 16,disturbance,open open open pass,1,4
+bitflip,0.02,12,0.05,4 8 16,all,fail fail fail fail,>4,
+bitflip,0.02,12,0.05,16,target,fail fail fail fail,>4,
+bitflip,0.02,12,0.05,16,disturbance,open open pass pass,1,3
+bitflip,0.02,12,0.05,16,all,fail fail fail fail,>4,
+bitflip,0.02,12,0.1,4 8,target,fail fail fail fail,>4,
+bitflip,0.02,12,0.1,4 8,disturbance,open open pass pass,1,3
+bitflip,0.02,12,0.1,4 8,all,fail fail fail fail,>4,
+bitflip,0.02,12,0.1,8 16,target,fail fail fail fail,>4,
+bitflip,0.02,12,0.1,8 16,disturbance,open open pass pass,1,3
+bitflip,0.02,12,0.1,8 16,all,fail fail fail fail,>4,
+bitflip,0.02,12,0.1,4 8 16,target,fail fail fail fail,>4,
+bitflip,0.02,12,0.1,4 8 16,disturbance,open open pass pass,1,3
+bitflip,0.02,12,0.1,4 8 16,all,fail fail fail fail,>4,
+bitflip,0.02,12,0.1,16,target,fail fail fail fail,>4,
+bitflip,0.02,12,0.1,16,disturbance,open open pass pass,1,3
+bitflip,0.02,12,0.1,16,all,fail fail fail fail,>4,
+bitflip,0.02,12,0.2,4 8,target,fail fail fail fail,>4,
+bitflip,0.02,12,0.2,4 8,disturbance,pass pass pass pass,1,1
+bitflip,0.02,12,0.2,4 8,all,fail fail fail fail,>4,
+bitflip,0.02,12,0.2,8 16,target,fail fail fail fail,>4,
+bitflip,0.02,12,0.2,8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.02,12,0.2,8 16,all,fail fail fail fail,>4,
+bitflip,0.02,12,0.2,4 8 16,target,fail fail fail fail,>4,
+bitflip,0.02,12,0.2,4 8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.02,12,0.2,4 8 16,all,fail fail fail fail,>4,
+bitflip,0.02,12,0.2,16,target,fail fail fail fail,>4,
+bitflip,0.02,12,0.2,16,disturbance,pass pass pass pass,1,1
+bitflip,0.02,12,0.2,16,all,fail fail fail fail,>4,
+bitflip,0.02,12,0.25,4 8,target,fail fail fail open,4,
+bitflip,0.02,12,0.25,4 8,disturbance,pass pass pass pass,1,1
+bitflip,0.02,12,0.25,4 8,all,fail fail fail open,4,
+bitflip,0.02,12,0.25,8 16,target,fail fail fail fail,>4,
+bitflip,0.02,12,0.25,8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.02,12,0.25,8 16,all,fail fail fail fail,>4,
+bitflip,0.02,12,0.25,4 8 16,target,fail fail fail fail,>4,
+bitflip,0.02,12,0.25,4 8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.02,12,0.25,4 8 16,all,fail fail fail fail,>4,
+bitflip,0.02,12,0.25,16,target,fail fail fail fail,>4,
+bitflip,0.02,12,0.25,16,disturbance,pass pass pass pass,1,1
+bitflip,0.02,12,0.25,16,all,fail fail fail fail,>4,
+bitflip,0.02,16,0.05,4 8,target,fail fail fail fail,>4,
+bitflip,0.02,16,0.05,4 8,disturbance,open open open pass,1,4
+bitflip,0.02,16,0.05,4 8,all,fail fail fail fail,>4,
+bitflip,0.02,16,0.05,8 16,target,fail fail fail fail,>4,
+bitflip,0.02,16,0.05,8 16,disturbance,open open open pass,1,4
+bitflip,0.02,16,0.05,8 16,all,fail fail fail fail,>4,
+bitflip,0.02,16,0.05,4 8 16,target,fail fail fail fail,>4,
+bitflip,0.02,16,0.05,4 8 16,disturbance,open open open pass,1,4
+bitflip,0.02,16,0.05,4 8 16,all,fail fail fail fail,>4,
+bitflip,0.02,16,0.05,16,target,fail fail fail fail,>4,
+bitflip,0.02,16,0.05,16,disturbance,open open open pass,1,4
+bitflip,0.02,16,0.05,16,all,fail fail fail fail,>4,
+bitflip,0.02,16,0.1,4 8,target,fail fail fail fail,>4,
+bitflip,0.02,16,0.1,4 8,disturbance,open open pass pass,1,3
+bitflip,0.02,16,0.1,4 8,all,fail fail fail fail,>4,
+bitflip,0.02,16,0.1,8 16,target,fail fail fail fail,>4,
+bitflip,0.02,16,0.1,8 16,disturbance,open open pass pass,1,3
+bitflip,0.02,16,0.1,8 16,all,fail fail fail fail,>4,
+bitflip,0.02,16,0.1,4 8 16,target,fail fail fail fail,>4,
+bitflip,0.02,16,0.1,4 8 16,disturbance,open open pass pass,1,3
+bitflip,0.02,16,0.1,4 8 16,all,fail fail fail fail,>4,
+bitflip,0.02,16,0.1,16,target,fail fail fail fail,>4,
+bitflip,0.02,16,0.1,16,disturbance,open open pass pass,1,3
+bitflip,0.02,16,0.1,16,all,fail fail fail fail,>4,
+bitflip,0.02,16,0.2,4 8,target,fail fail fail fail,>4,
+bitflip,0.02,16,0.2,4 8,disturbance,pass pass pass pass,1,1
+bitflip,0.02,16,0.2,4 8,all,fail fail fail fail,>4,
+bitflip,0.02,16,0.2,8 16,target,fail fail fail fail,>4,
+bitflip,0.02,16,0.2,8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.02,16,0.2,8 16,all,fail fail fail fail,>4,
+bitflip,0.02,16,0.2,4 8 16,target,fail fail fail fail,>4,
+bitflip,0.02,16,0.2,4 8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.02,16,0.2,4 8 16,all,fail fail fail fail,>4,
+bitflip,0.02,16,0.2,16,target,fail fail fail fail,>4,
+bitflip,0.02,16,0.2,16,disturbance,pass pass pass pass,1,1
+bitflip,0.02,16,0.2,16,all,fail fail fail fail,>4,
+bitflip,0.02,16,0.25,4 8,target,fail fail fail fail,>4,
+bitflip,0.02,16,0.25,4 8,disturbance,pass pass pass pass,1,1
+bitflip,0.02,16,0.25,4 8,all,fail fail fail fail,>4,
+bitflip,0.02,16,0.25,8 16,target,fail fail fail fail,>4,
+bitflip,0.02,16,0.25,8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.02,16,0.25,8 16,all,fail fail fail fail,>4,
+bitflip,0.02,16,0.25,4 8 16,target,fail fail fail fail,>4,
+bitflip,0.02,16,0.25,4 8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.02,16,0.25,4 8 16,all,fail fail fail fail,>4,
+bitflip,0.02,16,0.25,16,target,fail fail fail fail,>4,
+bitflip,0.02,16,0.25,16,disturbance,pass pass pass pass,1,1
+bitflip,0.02,16,0.25,16,all,fail fail fail fail,>4,
+bitflip,0.2,8,0.05,4 8,target,fail fail fail open,4,
+bitflip,0.2,8,0.05,4 8,disturbance,pass pass pass pass,1,1
+bitflip,0.2,8,0.05,4 8,all,fail fail fail open,4,
+bitflip,0.2,8,0.05,8 16,target,fail fail open open,3,
+bitflip,0.2,8,0.05,8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,8,0.05,8 16,all,fail fail open open,3,
+bitflip,0.2,8,0.05,4 8 16,target,fail fail fail open,4,
+bitflip,0.2,8,0.05,4 8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,8,0.05,4 8 16,all,fail fail fail open,4,
+bitflip,0.2,8,0.05,16,target,fail open open open,2,
+bitflip,0.2,8,0.05,16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,8,0.05,16,all,fail open open open,2,
+bitflip,0.2,8,0.1,4 8,target,fail open open pass,2,4
+bitflip,0.2,8,0.1,4 8,disturbance,pass pass pass pass,1,1
+bitflip,0.2,8,0.1,4 8,all,fail open open pass,2,4
+bitflip,0.2,8,0.1,8 16,target,fail open open open,2,
+bitflip,0.2,8,0.1,8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,8,0.1,8 16,all,fail open open open,2,
+bitflip,0.2,8,0.1,4 8 16,target,fail open open open,2,
+bitflip,0.2,8,0.1,4 8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,8,0.1,4 8 16,all,fail open open open,2,
+bitflip,0.2,8,0.1,16,target,open open open open,1,
+bitflip,0.2,8,0.1,16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,8,0.1,16,all,open open open open,1,
+bitflip,0.2,8,0.2,4 8,target,open open pass pass,1,3
+bitflip,0.2,8,0.2,4 8,disturbance,pass pass pass pass,1,1
+bitflip,0.2,8,0.2,4 8,all,open open pass pass,1,3
+bitflip,0.2,8,0.2,8 16,target,open open open open,1,
+bitflip,0.2,8,0.2,8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,8,0.2,8 16,all,open open open open,1,
+bitflip,0.2,8,0.2,4 8 16,target,open open open open,1,
+bitflip,0.2,8,0.2,4 8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,8,0.2,4 8 16,all,open open open open,1,
+bitflip,0.2,8,0.2,16,target,open open open open,1,
+bitflip,0.2,8,0.2,16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,8,0.2,16,all,open open open open,1,
+bitflip,0.2,8,0.25,4 8,target,open open pass pass,1,3
+bitflip,0.2,8,0.25,4 8,disturbance,pass pass pass pass,1,1
+bitflip,0.2,8,0.25,4 8,all,open open pass pass,1,3
+bitflip,0.2,8,0.25,8 16,target,open open open open,1,
+bitflip,0.2,8,0.25,8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,8,0.25,8 16,all,open open open open,1,
+bitflip,0.2,8,0.25,4 8 16,target,open open open open,1,
+bitflip,0.2,8,0.25,4 8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,8,0.25,4 8 16,all,open open open open,1,
+bitflip,0.2,8,0.25,16,target,open open open open,1,
+bitflip,0.2,8,0.25,16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,8,0.25,16,all,open open open open,1,
+bitflip,0.2,12,0.05,4 8,target,fail fail open open,3,
+bitflip,0.2,12,0.05,4 8,disturbance,pass pass pass pass,1,1
+bitflip,0.2,12,0.05,4 8,all,fail fail open open,3,
+bitflip,0.2,12,0.05,8 16,target,fail fail open open,3,
+bitflip,0.2,12,0.05,8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,12,0.05,8 16,all,fail fail open open,3,
+bitflip,0.2,12,0.05,4 8 16,target,fail fail open open,3,
+bitflip,0.2,12,0.05,4 8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,12,0.05,4 8 16,all,fail fail open open,3,
+bitflip,0.2,12,0.05,16,target,fail open open open,2,
+bitflip,0.2,12,0.05,16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,12,0.05,16,all,fail open open open,2,
+bitflip,0.2,12,0.1,4 8,target,fail open open pass,2,4
+bitflip,0.2,12,0.1,4 8,disturbance,pass pass pass pass,1,1
+bitflip,0.2,12,0.1,4 8,all,fail open open pass,2,4
+bitflip,0.2,12,0.1,8 16,target,fail open open open,2,
+bitflip,0.2,12,0.1,8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,12,0.1,8 16,all,fail open open open,2,
+bitflip,0.2,12,0.1,4 8 16,target,fail open open open,2,
+bitflip,0.2,12,0.1,4 8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,12,0.1,4 8 16,all,fail open open open,2,
+bitflip,0.2,12,0.1,16,target,fail open open open,2,
+bitflip,0.2,12,0.1,16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,12,0.1,16,all,fail open open open,2,
+bitflip,0.2,12,0.2,4 8,target,fail open open pass,2,4
+bitflip,0.2,12,0.2,4 8,disturbance,pass pass pass pass,1,1
+bitflip,0.2,12,0.2,4 8,all,fail open open pass,2,4
+bitflip,0.2,12,0.2,8 16,target,fail open open open,2,
+bitflip,0.2,12,0.2,8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,12,0.2,8 16,all,fail open open open,2,
+bitflip,0.2,12,0.2,4 8 16,target,fail open open open,2,
+bitflip,0.2,12,0.2,4 8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,12,0.2,4 8 16,all,fail open open open,2,
+bitflip,0.2,12,0.2,16,target,fail open open open,2,
+bitflip,0.2,12,0.2,16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,12,0.2,16,all,fail open open open,2,
+bitflip,0.2,12,0.25,4 8,target,open open pass pass,1,3
+bitflip,0.2,12,0.25,4 8,disturbance,pass pass pass pass,1,1
+bitflip,0.2,12,0.25,4 8,all,open open pass pass,1,3
+bitflip,0.2,12,0.25,8 16,target,open open open open,1,
+bitflip,0.2,12,0.25,8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,12,0.25,8 16,all,open open open open,1,
+bitflip,0.2,12,0.25,4 8 16,target,open open open open,1,
+bitflip,0.2,12,0.25,4 8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,12,0.25,4 8 16,all,open open open open,1,
+bitflip,0.2,12,0.25,16,target,open open open open,1,
+bitflip,0.2,12,0.25,16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,12,0.25,16,all,open open open open,1,
+bitflip,0.2,16,0.05,4 8,target,fail fail open open,3,
+bitflip,0.2,16,0.05,4 8,disturbance,pass pass pass pass,1,1
+bitflip,0.2,16,0.05,4 8,all,fail fail open open,3,
+bitflip,0.2,16,0.05,8 16,target,fail fail open open,3,
+bitflip,0.2,16,0.05,8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,16,0.05,8 16,all,fail fail open open,3,
+bitflip,0.2,16,0.05,4 8 16,target,fail fail open open,3,
+bitflip,0.2,16,0.05,4 8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,16,0.05,4 8 16,all,fail fail open open,3,
+bitflip,0.2,16,0.05,16,target,fail open open open,2,
+bitflip,0.2,16,0.05,16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,16,0.05,16,all,fail open open open,2,
+bitflip,0.2,16,0.1,4 8,target,fail fail open open,3,
+bitflip,0.2,16,0.1,4 8,disturbance,pass pass pass pass,1,1
+bitflip,0.2,16,0.1,4 8,all,fail fail open open,3,
+bitflip,0.2,16,0.1,8 16,target,fail fail open open,3,
+bitflip,0.2,16,0.1,8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,16,0.1,8 16,all,fail fail open open,3,
+bitflip,0.2,16,0.1,4 8 16,target,fail fail open open,3,
+bitflip,0.2,16,0.1,4 8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,16,0.1,4 8 16,all,fail fail open open,3,
+bitflip,0.2,16,0.1,16,target,fail open open open,2,
+bitflip,0.2,16,0.1,16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,16,0.1,16,all,fail open open open,2,
+bitflip,0.2,16,0.2,4 8,target,fail open open pass,2,4
+bitflip,0.2,16,0.2,4 8,disturbance,pass pass pass pass,1,1
+bitflip,0.2,16,0.2,4 8,all,fail open open pass,2,4
+bitflip,0.2,16,0.2,8 16,target,fail open open open,2,
+bitflip,0.2,16,0.2,8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,16,0.2,8 16,all,fail open open open,2,
+bitflip,0.2,16,0.2,4 8 16,target,fail open open open,2,
+bitflip,0.2,16,0.2,4 8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,16,0.2,4 8 16,all,fail open open open,2,
+bitflip,0.2,16,0.2,16,target,fail open open open,2,
+bitflip,0.2,16,0.2,16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,16,0.2,16,all,fail open open open,2,
+bitflip,0.2,16,0.25,4 8,target,fail open open pass,2,4
+bitflip,0.2,16,0.25,4 8,disturbance,pass pass pass pass,1,1
+bitflip,0.2,16,0.25,4 8,all,fail open open pass,2,4
+bitflip,0.2,16,0.25,8 16,target,fail open open open,2,
+bitflip,0.2,16,0.25,8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,16,0.25,8 16,all,fail open open open,2,
+bitflip,0.2,16,0.25,4 8 16,target,fail open open open,2,
+bitflip,0.2,16,0.25,4 8 16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,16,0.25,4 8 16,all,fail open open open,2,
+bitflip,0.2,16,0.25,16,target,fail open open open,2,
+bitflip,0.2,16,0.25,16,disturbance,pass pass pass pass,1,1
+bitflip,0.2,16,0.25,16,all,fail open open open,2,

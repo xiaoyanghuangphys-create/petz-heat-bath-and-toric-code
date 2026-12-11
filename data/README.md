@@ -16,3 +16,24 @@ All times use rate one per physical edge. Probabilities include both values of t
 | `oracle_benchmark`, `pf_crosscheck`, `*.timings.csv`, companion JSON files | Timings, numerical discrepancies, memory information and environment or seed metadata. Compile and cache initialization affect first-call timings. |
 
 The ordinary LL sampling runs can miss most of the CMI tail. Use the stratified measurements for quantitative LL estimates. Reported sample confidence intervals cannot account for events absent from a finite sample. Values in the HH extensive-log calculation below the reporting floor of 1e-20 nats have been kept for numerical auditing.
+
+
+## Global distances under the buffered generator
+
+All six size/rate settings use a horizontal perturbed edge and the same rate-one all-edge generator for both inputs. The global table covers every radius 1–4 at times 0, 0.5, 1, 2, 4, 8 and 16. Read `recovery` as perturbed input versus original target, `drift` as evolved target versus original target and `disturbance` as perturbed versus target input after evolution. The rotation is a π/2 rotation about Y. The bit flip applies X with probability 0.3. The shared target-input state is identical for the two comparisons.
+
+| File stem | Interpretation |
+| --- | --- |
+| `buffer_distance_limits` | Simultaneous 95% global limits for both channels, all metrics and all 168 grid points. Use these for joint claims. A zero lower endpoint or unit upper endpoint may carry little information. |
+| `buffer_radius_thresholds` | `radius_statuses` is ordered r = 1, 2, 3, 4. `least_not_excluded` gives a lower limit on the minimum (or >4). `smallest_certified` is an upper limit, empty if no radius passed. `target` checks recovery and drift at every listed sample time. `all` also checks the isolated disturbance. |
+| `buffer_holding_peaks` | Two-sided limits on the maximum of recovery and drift at checkpoints 4 and 8. When the `peak_upper` for radius r lies below the minimum lower bound for all smaller tested radii, every tolerance between these values (exclusive at the top) has minimum r. |
+| `coupling`, `coupling_rotation`, `coupling_relative` | Paired survival counts, global upper bounds and reduction relative to the initial distance. The time-zero maximal coupling estimates the actual initial distance. |
+| `observed`, `observed_rotation`, `observed_simple`, `observed_initial`, `observed_paths` | Held-out binary measurements, local diagnostics, initial orbit calculations and independently seeded paired-run metadata. Paired NPZ trajectories regenerate from the provided seeds. |
+| `observed_confirm`, `observed_confirm_witnesses.json` | Independent 16,384-pair high-noise drift measurements. The JSON freezes the coefficients and threshold of each binary measurement. |
+| `global_paths`, `global_paths_extended`, `global_paths_validation` | Signed lower and positive upper scores from full coherent blocks. Validation records deterministic distances. The two production campaigns cover all six nonzero times. |
+| `scalar_drift`, `scalar_drift_refine`, `scalar_radius_three`, `scalar_drift_confidence` | Scalar likelihood brackets for full joint target-input drift, with high-inner-count refinements. A separate confidence table gives family-specific and pointwise bounded-mean limits. |
+| `rotation_refine`, `rotation_holding` | Scalar likelihood brackets for the **diagonal** of evolved rotation and target inputs. The analysis bounds the remaining coherent contribution before using these as upper bounds on the full trace distance. |
+| `*_raw.csv.gz` | Independent outer scores at each inner count. Scores for different inner counts on the same draw are paired. The bounds table applies a simultaneous correction when combining them. |
+| `buffer_oracle_benchmark`, `path_kl_bounds`, `path_kl_outer`, `path_kl_strata` | Buffered probability checks, timings, full-edge KL/speed upper-bound estimates and separate low-noise rare-event diagnostics. |
+
+Native kernels build with the local C++ compiler. Timings include contention from parallel jobs. Run `bash scripts/reproduce_buffer_grid.sh plots` to regenerate the interval, decision and measurement figures from these files. [Derivations and reported results](../report/buffer_radius_study.pdf)

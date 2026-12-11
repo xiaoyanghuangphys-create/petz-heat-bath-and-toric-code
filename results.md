@@ -4,6 +4,27 @@ A CPTP disturbance on a correctable edge set has zero overlap with every purely 
 
 The exponential bound is one-sided. Observed decay exponents and crossing times can depend strongly on size, noise orientation and disturbance. The finite-range generator uses a different conditional distribution at every edge and can move equilibrium appreciably.
 
+## What happens to the original disturbance?
+
+We compared the evolved perturbed input directly to the evolved target on every `L=8,12,16`, `r=1,2,3,4` combination, for both `pX=pZ=0.02` and `0.20`. The bath ran continuously with rate one per physical edge. The primary perturbation was a horizontal π/2 rotation about Y. A 30% bit flip gave a diagonal control. Bounds below refer to global trace distance and hold simultaneously across the combined grid. The primary holding test requires recovery error and stationary-input drift at most 0.05 at each of `t=4,8`. The CSV also covers checkpoints to `t=16` and tolerances 0.10, 0.20 and 0.25. [Research note](report/buffer_radius_study.pdf) · [Per-cell bounds](data/buffer_distance_limits.csv) · [Radius decisions](data/buffer_radius_thresholds.csv)
+
+| Coherent rotation, low noise, L = 16, r = 4 | Recovery error | Stationary-input drift | Isolated disturbance |
+| --- | ---: | ---: | ---: |
+| t = 0 | [0.6675, 0.6895] | 0 | [0.6675, 0.6895] |
+| t = 4 | ≥ 0.1745 | ≥ 0.2821 | ≤ 0.1076 |
+| t = 8 | ≥ 0.3251 | ≥ 0.3850 | ≤ 0.0599 |
+| t = 16 | ≥ 0.5050 | ≥ 0.5536 | ≤ 0.0487 |
+
+At low noise, all four radii fail target accuracy at both larger sizes on the primary holding test. At size 8, only radius four remains possible, and its patch wraps around the torus. At physical high/high noise the isolated disturbance falls below 0.05 at every radius and size by time 8. Independent higher-count measurements nevertheless exclude radius two at all sizes from stationary-input drift alone. At `p=0.20,L=8,r=4`, the refined drift-only pointwise intervals are [0.0334, 0.0541] and [0.0296, 0.0617] at times 4 and 8. The 0.05 threshold remains open. At radius four the joint upper bounds on the peak of both target errors at the two checkpoints are 0.0889, 0.0776 and 0.1078 for sizes 8, 12 and 16. [Separate recovery curves](figures/buffer_time_recovery.pdf) · [Separate drift curves](figures/buffer_time_drift.pdf) · [Separate disturbance curves](figures/buffer_time_disturbance.pdf)
+
+![Classification by radius and size at the two target-accuracy checkpoints](figures/buffer_radius_decisions.png)
+
+**A finite-size change is resolved at a looser tolerance.** At low noise and tolerance 0.25, radius four is the minimum positive successful radius on size 8. On size 16 every tested radius fails. This comparison also holds for any tolerance from 0.2446 to 0.3850 under the joint bounds. We chose this tolerance range after inspecting the simultaneous intervals. Wrapping on size 8 affects its interpretation. [Checkpoint peak bounds](data/buffer_holding_peaks.csv)
+
+**Scaling.** Excluding all radii up to a given value places the minimum above that value. A radius that passes supplies an upper limit. We did not fit a slope to unresolved minima. Uniform exponential decay of the one-edge conditional information would give a logarithmic sufficient radius for drift. The numerical exclusions provide neither a matching lower law nor evidence for a particular asymptotic size dependence. The most discriminating missing measurements are non-wrapping radii above four on the low-noise tori and tighter high-noise upper bounds near 0.05. [Annular information and the global drift bound](report/path_kl.md)
+
+**Precision and cost.** The time curves show upper and lower limits from coupling, held-out measurements and history-register trace norms. The inner-sampling gap can dominate the outer standard error, especially after many updates. Deterministic full-state validation includes the coherent channel and all three comparisons. In this run a full two-state history calculation took roughly 2–70 seconds per size/rate/radius/time cell with 2 and 8 inner histories, sharing the same draws. A 16,384-pair confirmation at one time took 30–278 seconds per setting. Refinements use more histories and record independent-shard timings. [Validation](data/global_paths_validation.csv) · [Coupling derivation](report/coupling_bounds.md) · [Measurement design](report/buffer_measurements.md) · [Scalar drift inference](report/scalar_drift.md)
+
 ## Exact recovery and the global gap
 
 | Horizontal reset | First sampled time with D ≤ 0.1 / 0.05 / 0.01 | D at t = 8 |
@@ -26,7 +47,7 @@ At L = 4 and (0.5, 0.02) the radius-one bath produced D = 0.75154 at t = 8 on a 
 
 ![Recovery and stationary-input drift](figures/buffered_recovery.png)
 
-The large-size evidence is local. On L = 12 at (0.02, 0.02), the stationary-input mean plaquette at t = 16 was 0.72922 ± 0.00263 at r = 1 and 0.82086 ± 0.00261 at r = 2, against target 0.84935. Half the measured discrepancy gives a statistical lower bound on global D. Even at r = 2 it was 0.01425 ± 0.00131. These data leave global upper bounds on large-system drift open. [Drift data](data/sampling_drift.csv)
+An earlier local diagnostic measured individual plaquettes. On L = 12 at (0.02, 0.02), the stationary-input mean plaquette at t = 16 was 0.72922 ± 0.00263 at r = 1 and 0.82086 ± 0.00261 at r = 2, against target 0.84935. Half the measured discrepancy gives a statistical lower bound on global D. Even at r = 2 it was 0.01425 ± 0.00131. The matched global experiment above also resolves changes distributed across the entire lattice. [Drift data](data/sampling_drift.csv)
 
 ## Annular conditional information
 

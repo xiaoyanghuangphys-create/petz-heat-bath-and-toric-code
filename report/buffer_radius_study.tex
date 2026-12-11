@@ -1,0 +1,112 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.86in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,xcolor}
+\definecolor{ink}{HTML}{125F65}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={How far must a buffered Petz heat bath reach?}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.37em}
+\newcommand{\tr}{\operatorname{Tr}}\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\E}{\mathbb E}\newcommand{\dr}{D_{\rm drift}}\newcommand{\di}{D_{\rm disturbance}}\newcommand{\re}{D_{\rm rec}}
+\newcommand{\fig}[2]{\begin{center}\includegraphics[width=#1\linewidth]{../figures/#2.pdf}\end{center}}
+\begin{document}
+{\Large\bfseries How far must a buffered Petz heat bath reach?}\par
+{\large Local disturbance decay and global target drift on the torus}\par
+Computational research note \hfill 11 December 2026
+
+\section*{A local disturbance can disappear while recovery fails}
+We evolved two inputs under the same autonomous, finite-range Petz generator on a periodic square lattice. One input was the target $\sigma$, a pure toric-code ground state subjected to independent Pauli noise on every edge. The other was $\mathcal M_e(\sigma)$, disturbed on a single horizontal edge. Write $P_t=\exp(t\mathcal L_r^*)$, $S_t=P_t\sigma$ and $R_t=P_t\mathcal M_e(\sigma)$. With $D(a,b)=\frac12\lVert a-b\rVert_1$ we measured
+\[
+ \re(t)=D(R_t,\sigma),\qquad \dr(t)=D(S_t,\sigma),\qquad \di(t)=D(R_t,S_t).
+\]
+Only the last comparison is guaranteed to decrease under this fixed bath, by trace-distance contraction. The triangle inequality gives $|\re-\dr|\le\di$. Thus once $\di$ is small, the remaining error in recovery tracks the displacement of the target.
+
+At $p_X=p_Z=0.02$ on the $16\times16$ torus, even radius four yields the following simultaneous limits for a $\pi/2$ rotation about $Y_e$. Each entry is a bound on the full quantum state, including the observed logical labels and the rotation's coherence. Numbers are rounded outwards.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Time & Recovery error & Stationary-input drift & Isolated disturbance\\\midrule
+0 & $[0.6675,0.6895]$ & 0 & $[0.6675,0.6895]$\\
+4 & $\ge 0.1745$ & $\ge 0.2821$ & $\le 0.1076$\\
+8 & $\ge 0.3251$ & $\ge 0.3850$ & $\le 0.0599$\\
+16 & $\ge 0.5050$ & $\ge 0.5536$ & $\le 0.0487$\\\bottomrule
+\end{tabular}
+\end{center}
+At $t=16$ the local rotation and target inputs have become nearly indistinguishable, even though either evolved state can be distinguished from the original target with a large advantage. The classical control $\mathcal M_e(\rho)=0.7\rho+0.3X_e\rho X_e$ has the same drift. Its disturbance is at most $0.0163$ and its recovery error is at least $0.5374$ in the same cell.
+
+\section*{Experiment and success criterion}
+We used $p_X=p_Z\in\{0.02,0.20\}$, $L=8,12,16$, and $r=1,2,3,4$, for both perturbations and an undisturbed input. Each of the $N=2L^2$ edges has an independent rate-one clock. Times were $0,0.5,1,2,4,8,16$, in mean updates per edge. We chose a primary tolerance of $0.05$ and required both $\re$ and $\dr$ to pass at \emph{both} $t=4$ and $8$. The data also give $0.10$, $0.20$ and $0.25$ decisions and additional checkpoints through $16$. An upper bound below the threshold certifies a pass. A lower bound above it excludes the radius. All other cases remain open. These are checkpoint decisions. Only the contractive quantity $\di$ has a guarantee at all later times once certified.
+
+\newpage
+\section*{Recovery error and target drift}
+\fig{1}{buffer_time_recovery}
+\fig{1}{buffer_time_drift}
+The bars span simultaneous confidence limits on the global distances. The panels retain wide intervals wherever the available measurements cannot resolve the value. Time has logarithmic spacing in $1+t$ and distance uses a square-root scale. The dotted horizontal line marks $0.05$. The target-input run is shared by the classical and quantum comparisons.
+
+\newpage
+\section*{Dissipation and minimum buffer radius}
+\fig{1}{buffer_time_disturbance}
+At $p=0.20$ all 12 combinations of size and radius bring the coherent disturbance below $0.05$ by $t=8$. At $p=0.02$ radius four also does so for all sizes by $t=16$. At the latter time the radius-four target drift is at least $0.3297$ at $L=12$ and $0.5536$ at $L=16$. The original disturbance and the displacement created by the generator are separately visible.
+\fig{.94}{buffer_radius_decisions}
+The smallest successful radius is censored wherever no radius has passed. At low noise all four radii fail for sizes $12,16$. At size 8 only radius four remains possible. In this geometry the radius-four patch on $L=8$ wraps around the torus and includes 79 of 128 edges. On $L=16$ it includes 81 of 512 edges. The comparison with larger sizes therefore mixes a change in range with a change in topology. The plotted classification directly tests each radius and imposes no monotonicity in $r$.
+
+
+At $0.05$ the endpoints needed to select among constant, logarithmic and power-law growth of the minimum are missing. Fitting the first radius that has yet to fail would bias the apparent size dependence. The most informative extension at low noise is a buffer above four at $L=12,16$ and additional larger tori where those radii fit without winding. At high noise the immediate question is whether the radius-four upper and lower limits can be brought to the same side of $0.05$.
+
+\newpage
+\section*{What the radius data establish}
+At physical high/high noise, $p=0.20$, the radius-two stationary-input gaps from a fresh set of 16,384 paired paths at $t=8$ were $0.0911\pm0.0055$, $0.1057\pm0.0054$ and $0.1625\pm0.0054$ for $L=8,12,16$ (one standard error). The global analysis gives lower limits $0.0603$, $0.0750$ and $0.1320$ up to downward rounding. Even an easily erased local disturbance can coexist with detectable drift in this regime. The project note proves its high-temperature result on a smaller sufficient square beginning near $0.4923$.
+
+Resolving radius four requires a two-sided global measurement. For example, at $L=8,p=0.20,r=4$, 1,024 independent endpoints with 256 inner histories give pointwise two-sided 95\% intervals $[0.0334,0.0541]$ at $t=4$ and $[0.0296,0.0617]$ at $t=8$ for the drift alone. Both straddle $0.05$. For radius four the joint upper bounds on the peak of recovery and drift at the two checkpoints are $0.0889$, $0.0776$ and $0.1078$ at sizes $8,12,16$. The first two pass a $0.10$ target tolerance. An open radius on the figure cannot be substituted for a measured minimum.
+
+A conditional sufficient range follows directly for drift. For populations, compare the exact stationary and buffered label histories, including their Poisson clocks and edge marks. The chain rule for relative entropy gives path divergence $Nt\bar I_r$, since each exact event has stationary input and costs the mean conditional KL $\bar I_r$ for the exact versus buffered update. Marginalization to the endpoint and Pinsker give
+\begin{equation}
+ \dr(t)\le \min\{1,\sqrt{Nt\bar I_r/2}\}.
+\end{equation}
+If $\bar I_r\le C e^{-r/\xi}$ uniformly, $r\ge\xi\log(CNt/(2\epsilon^2))$ suffices for drift tolerance $\epsilon$ at fixed time. Since $N=2L^2$, this sufficient radius grows logarithmically in $L$. Neither this inequality nor a short-radius CMI fit supplies a lower bound of that order. For example, at $p=0.20,r=4,t=4$ the right-hand side evaluated at the measured mean CMI is about $0.445$, $0.413$ and $0.473$. Sampling error also enters these plug-in evaluations. We did not use them to declare a radius successful. For perturbed recovery, the project locality estimate adds a finite-range term proportional to $Nt(1+r)^{1/4}e^{-\mu r/4}$ to exact local recovery at fixed perturbation support and rates. It too gives a sufficient logarithmic range after a suitable repair time under its uniform hypotheses. Uniform low-noise spatial decay remains open.
+
+The bounds do resolve a finite-size change at a looser tolerance. Define $B_r$ as the largest of recovery error and drift over the two checkpoints. At low noise, $B_4(8)\le0.2446$ and $B_r(8)>0.4127$ for every $1\le r<4$ in the grid. On size 16, $B_r(16)>0.3850$ for all four radii. Thus at $\epsilon=0.25$ the smallest successful positive radius is exactly four at size 8 and exceeds four at size 16. The implication holds throughout $[0.2446,0.3850]$ on the same joint confidence event. This tolerance comparison was chosen after inspecting the bounds. The wrapping geometry at size 8 and the missing upper endpoint at size 16 limit its interpretation.
+
+\section*{State and finite-range generator}
+The pure reference fixes all star and plaquette checks and commuting primal and dual vertical logicals. After independent $X,Z$ errors, its eigenvalue $q(s)=q_X(s_X)q_Z(s_Z)$ sums over the unobserved winding in each species. The complete label includes the measured parity. We sample $q$ by drawing physical Bernoulli errors. No decoding, logical-sector postselection or burn-in enters the dynamics. The patch $Q_r(e)$ is the union of the primal and dual line-graph radius-$r$ balls, grown separately. We implement
+\[
+ \mathcal L_r^*=\sum_e(\Phi_e^{(r)}-\mathrm{id}),\qquad
+ \Phi_e^{(r)}(\rho)=D_e^{(r)}\Big(\tfrac14\!\sum_{P=I,X,Y,Z}P_e\rho P_e\Big)D_e^{(r)},
+\]
+where $(D_e^{(r)}(s))^2=4\widetilde q_{Q_r}(s)/\sum_{u\in O_e(s)}\widetilde q_{Q_r}(u)$ and $O_e(s)$ is the four-label edge orbit. Exterior erasure makes the exterior bits uniform. Quotienting their image over $\mathbb F_2$ and convolving the retained patch in two halves gives its exact conditional. The construction uses periodic coordinates, including the extra quotient bit for the wrapping case. The grid includes $r>\lfloor L/4\rfloor$ at $(L,r)=(8,3),(8,4),(12,4)$, beyond the radius range in the locality estimate of the project note. The earlier report gives the full stabilizer construction and the restricted-gap proof for the exact generator.
+
+\newpage
+\section*{How global distances were bounded}
+\textbf{Couple the populations and bound the coherence.} Write $q_h(s)=q(s+h)$ for the shift induced by $Y_e$. A maximal coupling at $t=0$ has mismatch probability $b(0)=\tv(q,q_h)$. A shared marked clock with coupled binary updates gives a valid coupling of both evolved laws. Identical complete labels remain identical. Denote the probability of disagreement by $b(t)$. In the rotation $U=(I-iY_e)/\sqrt2$, the diagonal is the half-mixture of $q,q_h$. Its coherence $C=-i[Y_e,\sigma]/2$ lies in one offset sector, has $Y_e C Y_e=-C$ and $\lVert C\rVert_1=b(0)$. The diagonal multiplier of any buffered update enters that sector as the symmetric product $D_f(s)D_f(s+h)$, preserving the antisymmetry. A twirl on $e$ annihilates it. Histories without such an event have probability $e^{-t}$. Contractivity then gives
+\[
+ \di(t)\le\tfrac12\{b(t)+e^{-t}b(0)\},\qquad \di(0)=b(0)/\sqrt2.
+\]
+Counting survivors uses 3,072 independent paired paths per cell for the rotation. The bit-flip bound is $0.3b_X(t)$ with 4,096 paths. A survivor probability at positive time can exceed the optimal trace distance.
+
+\textbf{Measure global lower bounds.} A binary test on the complete labels gives a signed difference of outcome probabilities bounded by $D$. We trained each test on 1,638 independent paired rows and evaluated it on 2,458 held-out rows. The training uses check counts, spatial arrangements, parity and conditional probabilities. A decoder enters as a function of an observed label. To measure a quantum recovery lower bound we can also read the $X$-species marginal, whose rotation-induced diagonal is a half-mixture. All target and perturbed paths have the correct marginals. A common clock retains their correlation for paired differences.
+
+\textbf{Add a history register to obtain a global upper bound.} For the quantum rotation split the full matrix into two-state orbits $O=\{s,s+h\}$, in the basis $(|s\rangle,Y_e|s\rangle)$. Each marked Pauli history transports one input orbit to the endpoint orbit and contributes a positive $2\times2$ block. Given $O$, sample a backward history from a normalized proposal $R$ which mixes the buffered predecessors for its two orientations. Keep the orientation fixed over the whole history. The orientation probability for $s$ is $0.05+0.9\,q(s)/q(O)$. For evolved state $A$, let $W_{A,j}$ be its transported input block divided by the proposal density of history $j$, with the Poisson clock law common to both. For the static target put $W_{\sigma,j}=\sigma_O$. Then $\E_R W_{A,j}=A_O$.
+
+Attach $k$ classical registers to each state. Their joint block density is $R^k\overline W_A$, where $\overline W_A=k^{-1}\sum_j W_{A,j}$. Tracing them out recovers the required state. To sample their equal mixture, a static input uses all reverse draws. For an evolved input, plant one true forward path and draw the remaining histories backwards. Sampling the initial population suffices for this trace-weighted proposal. The amplitudes in $W_{A,j}$ still carry the relative Pauli signs. The scores are symmetric in the planted index. For two states let $\Delta_j=W_{A,j}-W_{B,j}$, $T=\sum_C\tr\overline W_C$ and $H_{-j}=\operatorname{sign}(\sum_{i\ne j}\Delta_i)$. The scores
+\[
+ V=\frac{3\sum_j\tr(H_{-j}\Delta_j)}{2kT},\qquad
+ U=\frac{3\lVert\overline W_A-\overline W_B\rVert_1}{2T}
+\quad\text{satisfy}\quad \E V\le D(A,B)\le\E U.
+\]
+The upper mean is the trace distance with the history registers retained. Under $R^k$, the remaining histories defining $H_{-j}$ are independent of $\Delta_j$ given $O$. Averaging $H_{-j}$ therefore defines a valid physical test on the endpoint. This proves the lower inequality. Finite inner counts can leave a systematic gap between the two bounds even with infinitely many outer endpoints.
+
+\newpage
+\section*{Numerical precision, coverage and reproduction}
+The full quantum study used $k=2,8$ and respectively $384,240,144$ independent outer draws at $L=8,12,16$ for each positive observation time. Scalar endpoint calculations use the analogous two-state or three-state mixture on the diagonal distribution. They reach 256 histories per endpoint on selected cells. For a diagonal estimate of perturbed recovery or disturbance we add $e^{-t}b(0)/2$ to its upper bound to cover the coherent part. A stationary input remains diagonal under the generator, so its global distance can be evaluated directly this way.
+
+We compute global label probabilities using torus Pfaffians with the observed winding projection. A shared elimination computes the probability and its single-edge translate. An ill-conditioned signed sum triggers a separate calculation, with double-double fallback for rare windings. All 192 independent full-versus-patch comparisons agreed within $2\times10^{-14}$ in conditional probability. At $L=3,p=0.20,r=1,t=1$, deterministic sector evolution gave $\re=0.123412$, $\dr=0.122226$ and $\di=0.008657$. The $k=24$ estimates of the bounding expectations were $[0.11188,0.13536]$, $[0.11094,0.13235]$ and $[0.00139,0.04883]$, respectively. Independent outer standard errors were between $0.00076$ and $0.00293$. The last interval illustrates how a well-sampled bound can still resolve the distance poorly.
+
+For each joint figure we allocated one-sided error probability $0.05/10{,}000$ to every method, level and cell statement used (fewer than 10,000 total). Survivor counts use exact binomial tails. Bounded empirical means use range-aware Hoeffding and empirical Bernstein inequalities with a split error budget. The high-count drift and diagonal estimates also use finite-sample bounded-mean tests. For $0\le X\le1$ and candidate $u$, a product of $1+b(u-X)/(1-u)$ with a fixed $0<b<1$ has mean at most one under $\E X\ge u$. Invert Markov's inequality for a fixed mixture of five such products to bound $\E X$. This applies to rescaled upper scores and reflected lower scores. We intersect valid bounds, propagate triangle inequalities and apply contraction to $\di$. No independence across radii, checkpoints or methods is needed for the union bound. Sampling coverage assumes the specified model and is subject to numerical oracle precision. A finite-precision failure is assigned worst-case scores. Separate method tables explicitly identify their own confidence families.
+
+The repository contains the seeds, controls, raw bounded scores, tabulated measurement counts, native kernels and source for each figure. With dependencies from \texttt{requirements.txt} and a C++ compiler, run the following from the repository root.
+\begin{verbatim}
+python3 -m pytest -q
+bash scripts/reproduce_buffer_grid.sh plots
+bash scripts/reproduce_buffer_grid.sh full
+tectonic report/buffer_radius_study.tex
+\end{verbatim}
+The \texttt{plots} command reads committed scores. The \texttt{full} command resamples the experiments and keeps intermediate paired trajectories in a temporary directory. The dense output table contains 1,008 intervals for both disturbances and all three distances. Further derivations and per-method coverage are in \texttt{report/coupling\_bounds.md}, \texttt{report/buffer\_measurements.md}, \texttt{report/scalar\_drift.md} and \texttt{report/path\_kl.md}. The data and scripts accompany the \href{https://github.com/xiaoyanghuangphys-create/petz-heat-bath-and-toric-code}{public research repository}. The empirical Bernstein inequality is Theorem~4 of \href{https://arxiv.org/pdf/0907.3740}{Maurer and Pontil (2009)}.
+\end{document}
