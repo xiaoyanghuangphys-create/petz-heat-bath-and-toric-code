@@ -3,7 +3,6 @@ import csv
 from pathlib import Path
 from collections import defaultdict
 import numpy as np
-from scipy.stats import linregress
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -88,8 +87,13 @@ def main():
         for ext in ("pdf","png"): fig.savefig(f"figures/{name}.{ext}",dpi=210)
         plt.close(fig)
     fig,ax=plt.subplots(figsize=(5.8,3.3),layout="constrained")
+    with open("data/cmi_stratified_fits.csv") as rows:
+        for v in csv.DictReader(rows):
+            if v["family"] == "exponential" and (v["r_min"],v["r_max"]) == ("1","4"):
+                xi, se = float(v["length_if_exp"]),float(v["length_se_if_exp"])
+                fits.append([int(v["L"]),.02,1,4,xi,xi-1.96*se,xi+1.96*se])
     for L,color in COLORS.items():
-        vals=[v for v in fits if v[0]==L and v[3]==4]
+        vals=sorted([v[:7] for v in fits if v[0]==L and v[3]==4],key=lambda v:v[1])
         if vals:
             p,mu,lo,hi=np.array(vals)[:,[1,4,5,6]].T
             ax.errorbar(p,mu,yerr=[mu-lo,hi-mu],c=color,marker="o",label=f"$L={L}$",capsize=3)

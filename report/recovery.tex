@@ -1,0 +1,459 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.91in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal}
+\setlength{\parskip}{.35em}
+\setlength{\parindent}{0pt}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Ls}{\mathcal L^*}
+\newcommand{\K}{\mathrm K}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\fig}[3]{\begin{figure}[htbp]\centering\includegraphics[width=#1\linewidth]{../figures/#2.pdf}\caption{#3}\end{figure}}
+\title{Recovery of a noisy toric-code state under a fixed Petz heat bath}
+\author{Computational research note}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A quantum channel on a correctable set of toric-code edges can excite syndrome
+coherences but cannot excite a pure logical coherence of a Pauli-noised pure
+codeword. We use this restriction to prove a size-independent recovery time for
+the exact all-edge erasure--Petz dynamics at every fixed pair of positive
+independent noise rates. The argument also applies in an asymmetric region
+where the global dissipative gap closes exponentially. Signed sector evolution,
+quantum trajectories and homology-resolved Ising partition functions give
+three numerical probes of this distinction. Conditional mutual information
+tests the range required to approximate one update. Evolving the target
+itself detects drift under a fixed finite-range approximation. These
+diagnostics give different conclusions about recovery and holding.
+\end{abstract}
+
+\section{State, units and accessible labels}
+Qubit $e_d(x,y)=2(Ly+x)+d$ lies on the positive horizontal ($d=0$) or
+vertical ($d=1$) bond out of $(x,y)$, with coordinates modulo $L$ and
+$N=2L^2$. Let $A_v$ be the product of $X$ on the four incident edges and
+$B_f$ the product of $Z$ around a face (indexed by its lower-left corner).
+The complete group $G$ uses every star and face except the last of each,
+and the two commuting logical generators
+\[
+ a=\prod_y Z_{e_1(0,y)},\qquad b=\prod_y X_{e_0(0,y)} .
+\]
+Choose their common $+1$ eigenstate $|\ell\rangle$. Each check family has
+one product relation, and the two vertical cycles are independent of their
+respective boundaries. This gives $N$ independent generators. Independent
+edge bits $\eta_e,\zeta_e$ of rates $p_X,p_Z\in(0,1/2]$ produce the ensemble
+$X^\eta Z^\zeta|\ell\rangle$. Its complete-basis eigenvalue is
+$q(s)=q_X(s_X)q_Z(s_Z)>0$. Each $s_\alpha=H_\alpha E_\alpha$ consists of
+$L^2-1$ raw check bits and a measured parity. For $X$ errors these are the
+face signs and $a$ sign. For $Z$ errors these are the star signs and $b$
+sign. The distribution sums the unmeasured parity even at nonzero syndrome.
+
+One gauge for basis vectors is $|s\rangle=D(s)|\ell\rangle$. Choose commuting
+$X$ destabilizers dual to the $Z$ checks by binary elimination. Solve for
+$Z$ destabilizers dual to the $X$ checks and orthogonal to those $X$
+destabilizers. Their product $D(s)$ adds the raw label $s$. Moving
+$P=i^{|x\cap z|}X^x Z^z$ past $D(s)$ gives the commutation sign
+$(-1)^{[P,D(s)]}$. The remaining $D(h)^\dagger P$ at the origin is a
+stabilizer times a scalar, where $h$ is the shift of $P$. Thus
+$P|s\rangle=\phi(P,s)|s+h\rangle$, retaining the scalar even for $Y$.
+This convention fixes coherences as well as probabilities.
+
+\section{The exact generator and restricted relaxation}
+Write $\mathcal T_e(\rho)=\tfrac14\sum_{P\in\{I,X,Y,Z\}_e}P\rho P^\dagger
+=I_e/2\otimes\Tr_e\rho$. Twirled marginals of $\sigma$ are linear combinations of
+the elements of $G$ that survive the twirl. Consequently they commute with $\sigma$.
+Single-edge erasure followed by the ordinary Petz map for $\sigma$ is
+\begin{equation}
+ \Phi_e(\rho)=D_e\,\mathcal T_e(\rho)\,D_e,\qquad
+ D_e(s)=\sqrt{4q(s)/q(O)},\qquad
+ \Ls=\sum_e(\Phi_e-\id),\quad O=s+V_e .
+ \label{eq:generator}
+\end{equation}
+Here $V_e$ is the image of the four one-edge Paulis. Its size is four
+since $G$ contains no weight-one Pauli. Dividing the target by
+$\mathcal T_e(\sigma)$ gives $D_e^2$. On each orbit $\mathcal T_e(D_e^2)=I$,
+so the four Kraus operators $D_eP/2$ preserve trace. The target is
+fixed. Moving the target square roots through the weighted inner product
+$\langle U,V\rangle_\K=\Tr(\sqrt\sigma U^\dagger\sqrt\sigma V)$
+gives self-adjointness of the Heisenberg update. A unit of time contains
+$N$ expected events. A single update on a known perturbed edge would already
+repair it since its complement is unchanged. Equation~\eqref{eq:generator}
+uses every edge regardless of where the disturbance occurred.
+
+\textbf{Restricted recovery theorem.}
+Let $L\ge4$ and let $A$ be an erasure-correctable set of $a$ edges for the
+toric code. For any CPTP channel supported on $A$, write $\omega_0=
+\mathcal M_A(\sigma)$. Then
+\begin{align}
+ 2D(t)=\norm{e^{t\Ls}\omega_0-\sigma}_1
+ &\le E_2(t):=\norm{\sigma^{-1/4}(e^{t\Ls}\omega_0-\sigma)\sigma^{-1/4}}_2
+ \le \sqrt{(p_Xp_Z)^{-a}-1}\ e^{-g_{\rm loc}t},\label{eq:main}\\
+ g_{\rm loc}&=\min\left(1,\min_{\alpha=X,Z}
+                 \frac{4k_\alpha^4}{(1+k_\alpha^4)^2}\right),\qquad
+ k_\alpha=(1-p_\alpha)/p_\alpha .\nonumber
+\end{align}
+In particular the guarantee is uniform in $L$ for bounded $a$ and fixed rates.
+Its low-noise constant can be very small.
+
+\emph{Accessible subspace.}
+An entry with offset $h$ is $\omega_{s,s+h}$. If $P,Q$ occur in a Pauli
+expansion of the same disturbance Kraus operator, $P\sigma Q^\dagger$
+has the shift of $P^\dagger Q$, supported in $A$. The possible shifts form
+a subspace $V_A$. A representative on $A$ commuting with all local checks
+belongs to their stabilizer group, up to phase, by erasure correctability.
+It commutes with $a,b$ as well. Hence each nonzero $h\in V_A$ changes a local
+check. Conjugation by a Pauli translates both labels together and a diagonal
+multiplier preserves each index. Thus every sector is invariant under every
+$\Phi_e$. The centered population component has zero trace.
+
+\emph{Sector estimate.}
+We give the argument behind Theorem 1 and Appendices A--B of the
+unrestricted project note \cite{gap} because the choice of metric matters.
+On populations the one-edge Heisenberg action is conditional expectation in
+the orbit $O$, with law $q(u)/q(O)$. Lift $f(s)$ to $f(H E)$ on the product
+space of independent physical edge errors. Outside errors determine $O$.
+Tensorization of variance and conditioning give
+$\mathrm{Var}_q f\le\sum_e \E \mathrm{Var}(f\mid O_e)$. This proves the
+population gap of at least one.
+
+Fix $h\ne0$ and write an observable in this sector as $R_h f(\hat s)$ with
+a Pauli representative $R_h$. Its right-GNS squared norm is $\E_q|f|^2$.
+The lift $Jf(E)=(-1)^{[E,R_h]}f(H E)$ is an isometry for this auxiliary
+norm. An observable supported outside $e$ commutes with each $e$-Pauli,
+so its lift depends only on outside errors. Let $P_e^G$ be the GNS
+orthogonal projection onto the outside algebra. Stabilizer conjugations
+commute with this projection, hence we can restrict its range to $h$.
+Tensorizing the variances of $Jf$ and applying Cauchy--Schwarz to its mean gives
+\[
+ \sum_e \norm{(I-P_e^G)R_h f}^2_G\ \ge\
+ (1-\E_q|m_h|^2)\norm{R_h f}^2_G,\qquad
+ m_h(s)=\E[(-1)^{[E,R_h]}\mid H E=s].
+\]
+At fixed $s$, pair $E$ with $Eg$, where $g$ is a changed star or face. Their
+phases are opposite. Their product-law mass ratio lies between $k^{-4}$ and
+$k^4$, with $k=k_X$ for a star or $k_Z$ for a face. Therefore
+$|m_h|\le(k^4-1)/(k^4+1)$.
+
+For completeness, let $T$ sum embeddings of the outside algebras and
+$M_\rho(z)U=\rho^{(1-z)/2}U\rho^{z/2}$. The Hilbert--Schmidt operator
+$F(z)=M_\sigma(z)T(\bigoplus_e M_{\sigma_{e^c}}(z))^{-1}$ preserves the
+selected covariance sector as a map between the corresponding spaces.
+On $\Re z=1$, its squared norm equals that of $\sum P_e^G$ (in GNS
+coordinates). Imaginary powers give sector-preserving unitaries. Taking
+adjoints identifies the boundary $\Re z=0$ with the same bound, since
+$-h=h$. The three-lines theorem bounds $\norm{F(1/2)}^2$ by
+$N-(1-\E|m_h|^2)$. Multiplication of the midpoint embedding by its adjoint
+gives the sum of KMS-Hermitianized Petz updates, by the partial-trace
+adjunction. Subtract from $NI$ to obtain the sector gap in
+\eqref{eq:main}. This argument uses GNS projections only at the endpoints.
+For full-rank product noise, the paired-error argument with any
+anticommuting $g\in G$ also gives a strictly positive finite-system gap
+for each remaining $h$. Its constant can depend on $L$ for logical $g$.
+
+\emph{Warmness and norm conversion.}
+The least likely one-qubit Pauli has mass $p_Xp_Z$, so the physical
+noise contains complete depolarization with weight $c=4p_Xp_Z$.
+Selecting that component throughout $A$ yields
+$\sigma\ge c^a I_A/2^a\otimes\sigma_{A^c}$. Positivity of block matrices and
+Cauchy--Schwarz over the $2^a$ block rows give $Y\le2^a I_A\otimes\Tr_A Y$
+for $Y\ge0$. Since $\Tr_A\omega_0=\Tr_A\sigma$, we have
+$\omega_0\le K\sigma$, $K=(p_Xp_Z)^{-a}$, as in Lemma 7 of \cite{stab}.
+Thus $E_2(0)^2+1=\Tr(\omega_0\sigma^{-1/2}\omega_0\sigma^{-1/2})\le K$.
+KMS self-adjointness contracts the centered state norm at the least accessible
+sector gap. Schatten H\"older with indices $4,2,4$ gives the trace bound.
+This completes the proof.
+
+Li, Firanko and Hsieh \cite{li} relate relaxation to an initial sandwiched
+R\'enyi divergence under KMS detailed balance and ask whether a local gap
+can govern repair. Here correctability supplies an explicit invariant space
+and independent physical noise supplies warmness. The proof applies also at
+$p_X=p_Z\simeq0.109$. The asymmetric dressed-logical obstruction in
+\cite{gap} concerns an initial state outside this space. Results for
+postselection or for continuously driven errors would require different
+hypotheses.
+\input{oracle_logical}
+\subsection{Signed Pfaffian evaluation at sampled representatives}
+For large lattices we work on the physical error-chain graph, dual for $X$
+and primal for $Z$. Given a representative $E$, use $w_e=p_e/(1-p_e)$ if
+$E_e=0$ and its reciprocal if $E_e=1$. A difference chain $D$ preserving
+the syndrome has even degrees. Preserving the observed vertical parity
+requires horizontal winding $h_x=0$, leaving $h_y$ free. If $Z_{ij}$ is the
+sum of $\prod_{e\in D}w_e$ at winding $(i,j)$, then
+$q(s)=\Pr(E)(Z_{00}+Z_{01})$. This expansion includes the Bernoulli
+normalization and remains valid at $J_e=0$.
+
+Use a four-leg skew block at each vertex with every strict upper entry $+1$,
+a horizontal leg-$1$ to leg-$3$ bond $+w_e$, and a vertical leg-$2$ to
+leg-$0$ bond $-w_e$, legs numbered from zero. Negate wraparound bonds
+specified by $(u,v)\in\F^2$. The signed Pfaffians of \cite{lift}, Appendix
+C, obey
+\[
+ P_{uv}=\sum_{i,j}(-1)^{i+j+ij+ui+vj} Z_{ij},\qquad
+ q(s)=\Pr(E)(P_{01}+P_{11})/2 .
+\]
+The second formula follows by summing over $u$ and setting $v=1$. We
+tested all four signs against enumeration by winding, including the
+parallel bonds of the $L=2$ torus. In a folded row ordering the C++
+implementation pairs the first active row with its largest available
+pivot. It updates the active neighbors by the skew Schur complement and
+accumulates sign, permutation parity and log magnitude. The dense storage
+cost is $O(L^4)$ per matrix and the worst-case elimination cost is $O(L^6)$.
+The measured time benefits from restricting updates to active neighbors.
+We reject a relative signed-sum cancellation at $10^{-9}$ and use a
+naturally sampled representative for CMI. A separate positive-transfer
+cross-check on $L=4,6,8,10$ agreed to $7.2\,10^{-14}$ in log probability.
+For the contractible patch, an open positive strip contraction on the
+spin graph drops the uncoupled exterior spins; all common factors cancel
+in the conditional ratio. This also avoids subtracting extensive log
+probabilities to obtain the buffered odds.
+
+\section{Trajectories, replicas and trace distance}
+For a disturbance Kraus operator $M_j$, prepare $M_j|s\rangle$ from $s\sim q$
+with its Born probability and normalize. For one subsequent event choose an
+edge uniformly, then $P$ with probability $\sum_u |\psi_u|^2D_e(u+d_P)^2/4$.
+The new coefficient at $u+d_P$ is proportional to
+$D_e(u+d_P)\phi(P,u)\psi_u/2$. Add coincident initial labels as amplitudes.
+The coset translates but its size stays at most $4^a$. Poisson increments
+of mean $N\Delta t$ generate the continuous-time clock. A local check
+in the target has polarization $(1-2p_X)^4$ for a plaquette or
+$(1-2p_Z)^4$ for a star. We also measure $-iY_eB_f$ on an adjacent face:
+it detects the coherence created by $\exp(-i\pi Y_e/4)$.
+
+For a deterministic reference store $w_h(s)=\omega_{s,s+h}$ for each
+occupied offset. An edge maps this to
+\begin{equation}
+ w'_h(s)=\frac{D_e(s)D_e(s+h)}{4}
+ \sum_{P}\phi(P,u)\overline{\phi(P,u+h)}\,w_h(u),\qquad u=s+d_P .
+ \label{eq:forward}
+\end{equation}
+Sparse or matrix-free action of the mean jump and Poisson uniformization
+give the semigroup. Twirling conserves offsets even if the multiplier
+uses a buffered marginal. For the exact evolution dividing
+\eqref{eq:forward} by $\sqrt{q(s)q(s+h)}$ gives the backward action on
+$z_h=w_h/\sqrt{q q_h}$,
+\begin{equation}
+ z'_h(s)=\sum_{u\in O}\chi(s,u;h)
+ \sqrt{P(u\mid O)\,P(u+h\mid O+h)}\, z_h(u),
+ \quad \chi=\phi(P,u)\overline{\phi(P,u+h)} .
+ \label{eq:back}
+\end{equation}
+Its absolute row sum is at most one. Sample a transition proportional to
+the absolute entries, kill with probability one minus their sum, and
+multiply by $\chi$. At the endpoint compute $z_h(s,0)$ from the finite
+Kraus expansion: for each input $v$ that can reach both endpoints, sum
+$q(v)\sum_j \langle s|M_j|v\rangle\overline{\langle s+h|M_j|v\rangle}$
+and divide by $\sqrt{q(s)q(s+h)}$. Center the terminal value by
+$\delta_{h0}$ for exact evolution. With $s\sim q$,
+\begin{equation}
+ E_2^2=\sum_h \E\left[\sqrt{q(s+h)/q(s)}\,
+              |z_h(s,t)-\delta_{h0}|^2\right].
+ \label{eq:replicas}
+\end{equation}
+Use two conditionally independent backward paths and the real part of
+their conjugate product. This removes the positive variance term from
+squaring one path. Outer samples can have negative contributions. We
+retain signed estimates and report weight concentration alongside error
+bars. For buffered dynamics use $D^{(r)}$ in \eqref{eq:forward}; the
+magnitudes then equal
+$D^{(r)}(s)D^{(r)}(s+h)\sqrt{q(u)q(u+h)/(q(s)q(s+h))}/4$.
+Sample the normalized row and accumulate its mass as a likelihood factor
+in log space. Subtract $\delta_{h0}$ \emph{after} evolving the uncentered
+terminal function.
+
+Trace distance is available without a dense Liouvillian: form
+$\Delta_O=(\omega-\sigma)|_O$ for each coset of $V_A$. Then
+\begin{equation}
+ D=\tfrac12\sum_O\norm{\Delta_O}_1=
+ \tfrac12\E_{s\sim q}\big[\norm{\Delta_{s+V_A}}_1/q(s+V_A)\big].
+ \label{eq:blocks}
+\end{equation}
+Direct block diagonalization gives the deterministic answer. Replacing
+block entries by unbiased noisy estimates raises the mean of the norm
+by convexity. An inner-sample scan below measures this bias.
+
+\section{Buffered updates and a conditional information diagnostic}
+For each center $e$ take the union of the radius-$r$ balls in the primal
+and the dual line graphs (grow each separately). Write $Q$ for the
+union including $e$, $B=Q\setminus\{e\}$, $C=Q^c$.
+Exterior depolarization gives $\widetilde\sigma_R=\sigma_R\otimes
+I_{R^c}/2^{|R^c|}$ with eigenvalues $\widetilde q_R$. It is implemented by
+setting both physical rates on every erased edge to $1/2$.
+The strictly local Kraus multiplier is
+\[
+ D^{(r)}(s)=\sqrt{\widetilde q_Q(s)/\widetilde q_B(s)},\qquad
+ \widetilde q_B(s)=\tfrac14\sum_{u\in O_e(s)}\widetilde q_Q(u).
+\]
+Thus it is trace preserving and replaces the orbit conditional by
+$P_r=\widetilde q_Q/\sum_O\widetilde q_Q$ on diagonal input. Orbit masses
+are unchanged by this one update. In particular
+$\Phi_e^{(r)}(\sigma)(s)=q(O)P_r(s\mid O)$.
+Because $\log\widetilde\sigma_R$ is supported on $R$ up to a scalar,
+$S(\sigma_R)=-\E_q\log\widetilde q_R-|R^c|\log2$. Cancel the four scalar
+terms in the entropy expression to obtain
+\begin{align}
+ I(e:C\mid B)&=\E_q\log\frac{q(s)\widetilde q_B(s)}
+          {\widetilde q_Q(s)\widetilde q_{e^c}(s)}
+ =\E_{O}D_{\rm KL}(P(\cdot\mid O)\Vert P_r(\cdot\mid O))\\
+ &=D_{\rm rel}(\sigma\Vert\Phi_e^{(r)}(\sigma)).\label{eq:cmi}
+\end{align}
+The four-outcome divergence adds the two binary species terms. We condition
+analytically on the orbit and record one estimate per independent disorder
+draw. The small-difference KL evaluation uses the series for
+$(1+x)\log(1+x)-x$. Small-$L$ tests compare entropy, single-update
+relative entropy and orbit KL. All entropies in this report use nats.
+
+The stabilization note \cite{stab} proves the annular input in its HH square
+($p_\alpha\ge(1-1/(24\mathrm e))/2$) and assumes it in its LL square
+($p_\alpha<(1-\sqrt{8/9})/2$). These are sufficient regimes. For
+$r\le\lfloor L/4\rfloor$ and an annular estimate with the constants of
+that note, the state-weighted locality comparison \cite{locality} and
+\eqref{eq:main} give
+\[
+ 2D_r(t)\le \sqrt{K-1}e^{-g_{\rm loc}t}
+       +C_{\rm loc}Nt\sqrt K(1+r)^{1/4}e^{-\mu r/4}.
+\]
+Here the locality term follows by Duhamel's formula, trace contractivity
+of the buffered dynamics and contraction of the \emph{exact} uncentered
+weighted norm, initially at most $\sqrt K$. Starting at $\sigma$ leaves
+only the locality term, with $K=1$. This is a sufficient finite-time
+holding estimate. The unknown constants prevent a quantitative prediction
+of minimum radius from the observed CMI alone.
+
+\input{deterministic}
+\section{Which global errors can trajectories resolve?}
+Forward trajectories measure individual observables. At $(0.495,0.02)$ and
+$t=1$ the reset-edge polarization was $0.3203\pm0.0076$ for $L=4$ and
+$0.3390\pm0.0250$ for $L=6$ (one standard error). Equation~\eqref{eq:replicas}
+provides a separate estimate of global $E_2^2$. At $(0.2,0.2)$ on $L=4$, a
+16-replica average over distinct pairs following a rotation gave
+$0.005410\pm0.000249$ at $t=0.5$ and $0.000400\pm0.000173$ at $t=1$.
+At $t=2$ the estimate was $-0.000028\pm0.000151$, below statistical resolution.
+After a buffered reset at $t=8$ a negative central estimate also occurred.
+Centering the terminal value as though the buffered map fixed $\sigma$ would
+have suppressed a real source of error.
+
+The trace norm in \eqref{eq:blocks} has a different limitation. At $L=2$,
+$(0.2,0.2)$, $t=0.5$ the exact rotation gives $D=0.096125$.
+Using 4, 16 and 64 inner walks per matrix entry gave $0.16155\pm0.00122$,
+$0.11557\pm0.00082$ and $0.10038\pm0.00061$. The uncertainty here
+describes the mean of the finite-inner estimator. At $L=4$ the same
+sequence gave $0.09946$, $0.05706$, $0.03853$; these data do not resolve
+the zero-bias limit.
+
+At $L=12$, LL, the spatially averaged plaquette on stationary input was
+$0.72922\pm0.00263$ at $t=16$ for $r=1$ and $0.82086\pm0.00261$ for
+$r=2$. The target value is $0.84935$. As the averaged check has operator
+norm at most one, half the magnitude of each deviation lower bounds global
+$D$. The $r=2$ lower bound estimate is $0.01425\pm0.00131$.
+The same effect was visible at $L=8$ with independent trajectories.
+A local observable can rule out accurate global holding even when the
+global importance sampler has lost resolution.
+\fig{.9}{sampling}{Forward paths use independent disorder and clocks. Panel B keeps signed
+estimates of squared weighted error. Error bars in panel D do not include the trace-norm
+bias measured by varying the inner sample count.}
+
+We also tested adjacent horizontal and vertical resets at $(0,0)$ and the
+entangling unitary $\exp[-i\pi \prod_{e\in\partial f}X_e/4]$ on $L=4$
+at $(0.02,0.02)$, $(0.109,0.109)$ and $(0.495,0.02)$. Enumeration of
+the pure-species shifts verifies correctability of each support. Across
+1536 paths in LL the reset-edge polarization was $1$ at $t=0$ and
+$0.01627\pm0.00261$ at $t=4$. The four-body run includes the phase-sensitive
+probe $-i(\prod_{\partial f}X_e)B_{f'}$ on an adjacent face. Its late-time
+estimate is dominated by a few trajectories. These multi-edge results
+concern observable expectations.
+
+\section{Annular information and finite-size length scales}
+We used a horizontal core with both species sampled independently. The
+smaller tori permit full sums. On $L=8,12,16,24,32$, ordinary independent
+disorder counts were respectively $1024,512,384,144,64$ per single-species
+rate. The exact conditional on a two-outcome orbit was evaluated on every
+sample before taking its KL to the buffered conditional. Radii run up to
+$\min(6,\lfloor L/4\rfloor)$ for these data. Percentile intervals resample
+the whole radial profile within a species, so relative changes retain their
+covariance. Single-species contributions and all sampled log odds are
+available in the data.
+
+Ordinary LL samples become unreliable with distance: a few rare
+configurations can carry most of the signal. We therefore stratified on
+the number of errors among the non-core edges in the radius-two ball.
+Sample conditional on counts $0,1,2,3,\ge4$, drawing the actual binomial
+tail in the last stratum. Mix the conditional means with exact binomial
+weights. The resulting estimate is unbiased. Disjoint strata and species
+give a standard error by summing their weighted variances. At $L=16$ each
+stratum has 1280 samples per species, at $L=24$ each has 224. On $L=4$
+the stratified estimates agree with full sums within one standard error.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+LL lattice & $r=1$ & $r=2$ & $r=3$ & $r=4$\\ \midrule
+$16$&0.13618(325)&0.03287(91)&0.00842(47)&0.001874(267)\\
+$24$&0.12927(753)&0.03072(199)&0.00736(110)&0.001536(367)\\ \bottomrule
+\end{tabular}
+\end{center}
+Values are joint CMI in nats, with one standard error in parentheses.
+Generalized least squares on log CMI using the paired-radius covariance
+gives $\xi_{\rm eff}=0.709\pm0.012$ and $0.691\pm0.027$ edge steps over
+$r=1,\ldots,4$ for $L=16,24$. At $L=16$ the quadratic residual for two
+degrees of freedom is 1.43 for a single exponential and 134 for a power
+law. Dropping $r=1$ gives $0.724\pm0.025$. At $L=24$, $r=6$ one weighted
+sample accounts for 62\% of the estimated mean. The common short-radius
+trend supports LL finite-range approximation, while this rare-event tail
+precludes an inference uniform in $r$ and $L$.
+\fig{.83}{cmi_stratified}{Reweighting low-noise disorder by its known stratum probabilities
+resolves the first four radii. The concentration diagnostic at right measures the largest
+individual contribution to the total signal.}
+
+At $L=16$ the ordinary equal-weight log-linear fit over $r=1,\ldots,4$
+gave effective lengths of $1.50$ (paired bootstrap 95\% interval
+$1.24$--$1.78$) at $p=0.06$, $2.77$ ($2.30$--$3.40$) at $0.109$, and
+$0.84$ ($0.80$--$0.89$) at $0.20$. The larger near-transition value
+reflects the shallower measured slope. At $L=24$, $p=0.109$ the log-space RMS
+residual over this window was $0.011$ for a power law and $0.095$ for
+an exponential. Four radii cannot establish an asymptotic critical exponent
+or a divergent length. At $p=0.495$ all sampled joint values for $L\ge8$
+fell below our conservative $10^{-20}$-nat reporting floor for subtraction
+of extensive double-precision log probabilities. The HH bound
+$C(2^{-r}+L^22^{-L})$ is consistent with the observations, but these data
+cannot resolve its tail or determine its constant.
+\fig{.89}{cmi}{Ordinary independent-disorder estimates. Open markers flag a contribution
+effective sample size below eight in at least one species. A few missed configurations can
+dominate the LL mean; the stratified measurements above give the more precise comparison.
+Vertical bars are paired bootstrap 95\% intervals for the sum of the species means.}
+
+\section{Scope of the evidence}
+The invariant-subspace proof applies at all fixed positive noise rates and
+does not use an FML assumption. Its prefactor depends on support size and
+its exponent depends on the rates. The measurements demonstrate observable
+and orientation dependence and a pronounced finite-size coherence tail.
+Finite-range approximation raises a different question: a generator
+applied everywhere can repeatedly introduce local conditional errors into
+a target on which the exact generator vanishes. The dense holding grid,
+marginal bounds and large-lattice local diagnostics quantify that effect
+for the radii examined.
+
+The oracle has enabled static CMI on much larger lattices than global
+quantum dynamics. Exact general-noise evolution requires $2^{2L^2}$
+entries per occupied offset, and signed trajectories eventually lose
+signal in the product of independent replicas. A next quantitative test
+would increase the size at which slow local and purely logical eigenmodes
+can be compared at the same asymmetric rates. A uniform LL annular bound
+requires analytical control of rare disorder and long buffers. The present
+lengths and holding times are finite-volume measurements.
+
+\begin{thebibliography}{9}
+\bibitem{stab} Project note, \emph{petz\_two\_noise\_dissipative\_stabilization.pdf}
+(26 November 2026), Theorem 1, Eqs.~(4)--(6), Proposition 6, Lemma 7 and assumption (13).
+\bibitem{gap} Project note, \emph{unrestricted\_two\_noise\_petz.pdf}
+(25 November 2026), Theorem 1 and Appendices A, B and E.
+\bibitem{locality} Project note, \emph{petz\_fml\_locality\_note.pdf}
+(16 November 2026), Theorem 1.1 and Section 6.
+\bibitem{lift} X. Huang, S. Sang, C. Wang and Y. Zou, \emph{Lifting the mixed to the pure:
+quantum phases of matter from canonical purification}, Appendix C,
+\href{https://arxiv.org/abs/2610.41926}{arXiv:2610.41926}.
+\bibitem{li} Z. Li, R. Firanko and T. H. Hsieh, \emph{A Unified Framework for Locally Stable Phases},
+Sec.~III D, Proposition 6 and discussion, \href{https://arxiv.org/abs/2605.00088}{arXiv:2605.00088}.
+\end{thebibliography}
+\end{document}

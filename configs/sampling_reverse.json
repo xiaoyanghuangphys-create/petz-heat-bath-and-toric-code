@@ -1,0 +1,59 @@
+{
+  "seed": 4621092,
+  "plans": [
+    {
+      "backend": "table",
+      "L": 4,
+      "noise": [
+        0.02,
+        0.5
+      ],
+      "radii": [
+        null
+      ],
+      "jobs": [
+        {
+          "method": "forward",
+          "channels": [
+            "reset"
+          ],
+          "n": 8192,
+          "times": [
+            0,
+            1,
+            2,
+            4,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "backend": "path",
+      "L": 6,
+      "noise": [
+        0.02,
+        0.5
+      ],
+      "radii": [
+        null
+      ],
+      "jobs": [
+        {
+          "method": "forward",
+          "channels": [
+            "reset"
+          ],
+          "n": 384,
+          "times": [
+            0,
+            1,
+            2,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  ]
+}

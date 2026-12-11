@@ -1,0 +1,106 @@
+\section{Deterministic recovery and finite-range drift}
+\label{sec:numerics}
+For each accessible offset $h$ we store the vector
+$v_h(s)=\langle s|\omega|s+h\rangle$. Each one-edge action gathers
+four entries, with relative signs from the symplectic dual basis. With
+$J=N^{-1}\sum_e\Phi_e$, the propagator is the Poisson mixture of $J^j$
+of mean $N\Delta t$. We truncate each interval at Poisson tail mass below
+$10^{-15}$ and use double precision. The exact runs evolve the difference
+from the stationary target to resolve small late-time signals. Buffered
+runs evolve the state itself. At $L=3$ each offset has 262,144 entries.
+The C implementation applies $J$ without materializing a sector matrix.
+We independently tested phases against physical Pauli matrices and checked
+the update against a dense computational-basis partial trace at $L=2$.
+
+\paragraph{Two reductions.}
+On populations the shared-edge clock applies the product of the one-species
+conditionals. Summing over either output label leaves the autonomous
+one-species heat bath on the other label. Thus the larger marginal TV
+distance is a lower bound on the full trace distance even when the species
+are correlated. Under the exact generator, a bit-flip disturbance leaves
+each term of the evolution in the form $v_X\otimes q_Z$ since every
+$Z$ conditional fixes $q_Z$. The TV and weighted distances from the
+one-species solver are then the full quantum distances.
+
+There is a second reduction for any single-edge quantum disturbance
+when one species has noise rate $1/2$. Denote the uniform label by $u$,
+the other label by $w$, and their common number of values by $n=2^{L^2}$.
+In the chosen basis each physical Pauli acts with a constant phase times
+a sign character of the source label. For fixed $h$ every pair of
+single-edge terms in a Kraus expansion with relative shift $h$ has the
+same relative sign character. This follows since the four edge Paulis
+map bijectively onto their four label shifts modulo phases. Consequently
+\[
+ v_h(u,w)=n^{-1}(-1)^{a_h\cdot u}f_h(w),\qquad a_{h+h'}=a_h+a_{h'}.
+\]
+The one-edge twirl is the product of the two binary signed sums. The
+uniform-axis signed average multiplies this character by zero or one.
+The other axis acts by its binary signed sum weighted by the square
+root of the two conditionals at offset $h$. Both facts hold for every
+buffer radius. For the trace distance we diagonalize the four-by-four
+block for each orbit of $w$ and uniform-axis base point $u=0$.
+Changing this base point conjugates the block by diagonal signs, since
+$a_h$ is linear on offsets. The multiplicity is $n/2$. This calculates
+joint quantum trace distance exactly on an axis of the noise plane in
+$O(2^{L^2})$ memory per dynamic sector. Full-label comparisons at
+$L=2$ included all five disturbances and both choices of uniform species.
+
+\paragraph{Exact trajectories in state space.}
+For the ten requested noise pairs, we evolved the identity, bit flip,
+rotation, amplitude damping and reset at $L=2,3$. Both orientations
+are included at $L=2$. The explicit phase choice in a vertical minimally
+entangled state can distinguish orientations and interchanged rates.
+At $L=4$ the bit-flip experiments cover both edge orientations at all
+ten pairs. The two reductions extend the quantum comparisons to
+$(.5,.02)$ and $(.02,.5)$ for a horizontal disturbance.
+For the reset at $(.02,.02)$ the log-distance slopes estimated over
+$1\le t\le4$ are $1.020$ and $0.997$ at $L=2,3$. Comparing the early
+and late subintervals gives $1.061,1.001$ at $L=2$ and
+$1.007,0.993$ at $L=3$. These are finite-window slopes of deterministic
+curves. For $L=3$, direct reset distances at $t=0,2,4,8$ are
+$.7743,.0941,.0129,.000288$. Complete threshold tables include grid
+crossings and censored observations.
+\fig{.96}{exact_recovery}{Normalized trace distances for three single-edge disturbances under the exact dynamics. Each marker is a direct block or exact marginal calculation.}
+\fig{.96}{quantum_sectors}{Population and off-diagonal contributions add in quadrature to $E_2$. Their relative lifetimes depend on the disturbance and on which species has low noise.}
+
+At $L=4$ interchanging the two asymmetric axis rates changes
+$D(8)$ after a reset from $.000093$ at $(.5,.02)$ to $.09520$ at
+$(.02,.5)$. At the latter pair the rotation gives $.000068$.
+We extended the slow reset trace to $t=256$ and found that the tail
+comes almost entirely from coherence ($E_{2,\mathrm{pop}}<3\times
+10^{-8}$ at $t=16$ for all three sizes). The effective slopes
+$-\log[D(128)/D(64)]/64$ are $.0949,.0594,.0281$ at $L=2,3,4$.
+The first sampled times below $D=.01$ were $64,64,128$, respectively.
+These size trends are compatible with the substantially smaller
+uniform lower bound on the accessible gap. An extrapolation from these
+three points would conflate finite-size effects with an asymptotic gap.
+\fig{.85}{asymmetric_reset}{The long tail of a local reset at the asymmetric axis rates. The right panel uses successive-time secants. The decrease in the effective rate with size is visible at long times.}
+
+\paragraph{Perturbed input and unperturbed input.}
+At $L=3$ and $(.02,.02)$ the radius-one distances at $t=8$ are
+$.23090$ for the reset and $.23064$ for the unperturbed target. The same
+two inputs give $.14046,.14016$ at $(.495,.02)$ and $.29702,.29702$ at
+$(.109,.109)$. At $L=4$, radius one is in the annular theorem's range.
+The exact marginal lower bounds on unperturbed-input drift at $t=8$ are
+$.75154$ at $(.02,.02)$ and $.43720$ at $(.109,.109)$. With exploratory
+radius two these bounds drop to $.04473$ and $.15369$.
+\fig{.96}{buffered_recovery}{The two left panels show full trace distance and the right panel shows rigorous measurement lower bounds evaluated in double precision. A dashed drift curve starts at the target. Radii at $L=3$ and radius two at $L=4$ are finite-system diagnostics outside the stated annular radius range.}
+
+For $L=4$ and $(.5,.02)$ we sampled 49 times spaced by $.25$ on
+$[4,16]$. At $r=1$ the maximum reset and stationary-input distances
+are $.76595$ and $.76579$. At $r=2$ they are $.049018$ and $.044823$.
+An inter-grid check uses
+$S_i=\frac12\norm{\mathcal L^{(r)*}\omega(t_i)}_1$.
+The trace speed decreases under the CPTP semigroup since
+$\mathcal L^{(r)*}\omega(t)=e^{(t-t_i)\mathcal L^{(r)*}}\mathcal L^{(r)*}\omega(t_i)$.
+Bounds from the two interval endpoints therefore give
+\[
+ \max_{t_i\le t\le t_{i+1}}D(t)
+ \le [D(t_i)+D(t_{i+1})+S_i(t_{i+1}-t_i)]/2 .
+\]
+The largest radius-two upper envelopes were $.049407$ (reset) and
+$.044823$ (stationary input). Radius two was the smallest tested that
+met the $.05$ tolerance for these inputs. The inequality holds exactly,
+while its numerical evaluation uses ordinary floating-point arithmetic.
+The noise pair, lattice size and fixed observation window delimit this
+holding result.

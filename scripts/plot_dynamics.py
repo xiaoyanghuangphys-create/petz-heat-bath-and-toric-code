@@ -73,6 +73,18 @@ def main():
         if p.exists() and p.stat().st_size:
             rows+=read(name+'.csv')
     summary(rows)
+    holding=read('holding_l4.csv')
+    with (ROOT/'data/holding_summary.csv').open('w') as f:
+        w=csv.writer(f)
+        w.writerow(['channel','radius','t_start','t_end','step','grid_points','max_grid_D','intergrid_upper_D'])
+        for channel in ('reset','identity'):
+            for r in ('exact','1','2'):
+                a=[v for v in subset(holding,channel=channel,radius=r) if v['t']>=4]
+                speed=[v['trace_speed'] for v in a]
+                ds=np.array([v['D'] for v in a])
+                dt=np.diff([v['t'] for v in a])
+                upper=(ds[:-1]+ds[1:]+dt*speed[:-1])/2
+                w.writerow([channel,r,a[0]['t'],a[-1]['t'],max(dt),len(a),ds.max(),upper.max()])
     def select(**kw):
         data=subset(rows,edge=0,**kw)
         return list({a['t']:a for a in data if a['t']<=8}.values())
@@ -87,7 +99,7 @@ def main():
                 data=select(L=L,channel=name,radius='exact',px=x,pz=z)
                 line,marker={2:(':','o'),3:('--','s'),4:('-','^')}[L]
                 plot(ax,data,'D_rel',c,ls=line,marker=marker,ms=3,mfc='white',lw=1.2)
-        ax.set_ylim(1e-6,1.4)
+        ax.set_ylim(top=1.4)
         peak= [Line2D([],[],c=c,label=f'({x:g}, {z:g})') for (x,z),c in zip(rates,COL)]
         ax.legend(handles=peak,loc='lower left',frameon=False)
     fig.suptitle('Exact recovery across lattice sizes',fontsize=14,fontweight='semibold')
@@ -123,7 +135,7 @@ def main():
             data=subset(m,px=x,pz=x,edge=0,channel='identity',radius=r)
             ax.plot([a['t'] for a in data],[a['D_lower_bound'] for a in data],style,c=c,
                     marker='o',ms=3,label=f'p = {x:g}, r = {r}')
-    ax.legend(frameon=False)
+    ax.legend(frameon=True,facecolor='white',edgecolor='none',framealpha=.94)
     ax.set_ylim(-.015,.91)
     fig.suptitle('Recovery and stationary-input drift under a fixed buffer',fontsize=13,fontweight='semibold')
     save(fig,'buffered_recovery')

@@ -17,7 +17,7 @@ def main():
     with path.open('w') as f, path.with_suffix('.timings.csv').open('w') as tf:
         wr=csv.writer(f)
         wr.writerow(['L','px','pz','edge','channel','radius','t','D','E2','E2_pop','E2_coh',
-                     'D_rel','E2_rel','D_to_exact'])
+                     'D_rel','E2_rel','D_to_exact'] + (['trace_speed'] if cfg.get('record_speed') else []))
         tw=csv.writer(tf)
         tw.writerow(['px','pz','edge','channel','seconds','initialization_seconds'])
         for px,pz in cfg['rates']:
@@ -37,8 +37,13 @@ def main():
                             diff[0] += m.q
                             dcomp = m.metrics(diff)['D'] if m.radius is not None else 0.
                             norm=[mts[key]/init[key] if init[key]>1e-13 else '' for key in ('D','E2')]
+                            speed = []
+                            if cfg.get('record_speed'):
+                                deriv={h:lat.N*(m.jump(h)(a)-a) for h,a in v.items()}
+                                deriv[0] += m.q
+                                speed=[m.metrics(deriv)['D']]
                             wr.writerow([lat.L,px,pz,edge,ch,'exact' if m.radius is None else m.radius,
-                                         t,*[mts[k] for k in ('D','E2','E2_pop','E2_coh')],*norm,dcomp])
+                                         t,*[mts[k] for k in ('D','E2','E2_pop','E2_coh')],*norm,dcomp,*speed])
                     tw.writerow([px,pz,edge,ch,time.perf_counter()-start,init_seconds])
                     f.flush()
                     tf.flush()
