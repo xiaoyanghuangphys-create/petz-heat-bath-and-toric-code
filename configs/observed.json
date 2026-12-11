@@ -1,0 +1,1 @@
+{"seed": 2661092, "sizes":[8,12,16], "rates":[0.02,0.20], "radii":[1,2,3,4], "bitflip":0.3, "initial_samples":4096, "training_fraction":0.40, "alpha":0.05}

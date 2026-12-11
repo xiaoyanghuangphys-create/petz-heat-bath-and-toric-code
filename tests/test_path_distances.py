@@ -54,3 +54,24 @@ def test_double_double_homology_projection():
     q=np.zeros(1)
     assert native().precise_probability(8,1,.02,b,q)==0
     np.testing.assert_allclose(q[0],oracle.logq("Z",s),atol=1e-9)
+
+
+def test_refined_population_bounds_against_exact_evolution():
+    from scripts.refine_rotation import one
+
+    L, p, r, t = 2, .2, 1, .75
+    lattice = Lattice(L)
+    model = SectorModel(lattice, p, p, r)
+    oracles = [BufferOracle(lattice, species, p, r) for species in ("X", "Z")]
+    evolved = model.evolve({0: model.q}, t)[0]
+    initial_rotation = model.initial(0, "rotation")[0]
+    perturbed = model.evolve({0: initial_rotation}, t)[0]
+    exact = [np.linalg.norm(difference, 1) / 2 for difference in
+             (perturbed - model.q, evolved - model.q, perturbed - evolved)]
+    rng = np.random.default_rng(17735)
+    scores = np.stack([one(L, p, 16, t, oracles, rng) for _ in range(350)])
+    for level in (scores[:, :3], scores[:, 3:]):
+        lower, upper = level.mean(axis=0).T
+        se_lower, se_upper = level.std(axis=0, ddof=1).T / np.sqrt(len(level))
+        assert np.all(lower - 4 * se_lower <= exact)
+        assert np.all(exact <= upper + 4 * se_upper)

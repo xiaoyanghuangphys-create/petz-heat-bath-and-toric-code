@@ -73,7 +73,7 @@ class _Elimination:
 
 
 def _split(cols,L):
-    # Half-plane cuts parallel to either axis, trying offsets from the core.
+    # Sweep straight torus cuts with several slopes and offsets from the core.
     # Evaluate ranks incrementally on each ordered prefix and suffix.
     best=None
     for dx,dy in ((1,0),(0,1),(1,1),(1,-1),(2,1),(1,2),(2,-1),(1,-2)):
