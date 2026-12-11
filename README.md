@@ -4,6 +4,14 @@ A fixed all-edge erasure–Petz generator repairs disturbances of an unrestricte
 
 [Research report (PDF)](report/recovery.pdf) · [Derivation (LaTeX)](report/recovery.tex) · [Numerical results and figures](results.md) · [Data guide](data/README.md) · [Sampling supplement](report/sampling.md)
 
+## Stationary-input drift at radii five through eight
+
+At equal noise rates 0.02, increasing the buffer from radius five to eight reduced global drift at time eight on both nonwrapping tori. On size 32, drift was at least 0.4041 at radius five and at most 0.0763 at radius eight. The corresponding size-40 limits were 0.4489 and 0.1086. At time four, radius eight gave drift at most **0.0420** on size 32 and **0.0628** on size 40. The same stationary-input histories bounded the isolated single-edge Y rotation by 0.1514 and 0.1615 at time four, down from at least 0.6658 initially. The limits hold simultaneously at 95% confidence over the combined experiment. At infinite time, exterior logical symmetry forces the drift above 0.7499999992 on both sizes for every tested radius.
+
+[Large-radius research note](report/ll_stationary_study.pdf) · [Drift figure](figures/ll_large_radius_drift.pdf) · [Rotation and recovery figure](figures/ll_large_radius_rotation.pdf) · [Joint bounds](data/ll_drift_limits.csv)
+
+From the repository root, run `bash scripts/reproduce_ll_study.sh plots` to regenerate the joint bounds and both figures, or `bash scripts/reproduce_ll_study.sh full` to rerun the stationary-input experiment.
+
 ## Matched finite-radius experiment
 
 At equal noise rates 0.02 and 0.20, we ran both a coherent single-edge rotation and a 30% bit flip on sizes 8, 12 and 16 at every radius from one to four. At `L=16, p=0.02, r=4, t=16`, the rotation and undisturbed inputs have evolved to within 0.0487 of one another. The perturbed state is still at least 0.5050 from the target, and the target-initialized run has drifted by at least 0.5536. These are simultaneous global trace-distance limits. At low noise, all four radii fail a target tolerance of 0.05 on sizes 12 and 16. The measured minimum remains censored, so the data cannot select a logarithmic size law.
@@ -43,4 +51,4 @@ The [probability oracle](src/oracle.py) supports positive strip contraction and 
 
 The derivations identify their inputs from the three dated Petz project notes. The RBIM implementation follows the published even-subgraph and torus-sign conventions and independently resolves the hidden homology. Related local high- and low-temperature Pfaffian source was inspected. All repository implementations were written for this study. [Huang, Sang, Wang and Zou, Appendix C](https://arxiv.org/pdf/2610.41926) · [Li, Firanko and Hsieh, Section III D](https://arxiv.org/pdf/2605.00088)
 
-Completed sizes depend on the observable. Deterministic full-state distances reach size 4 under exact reductions, exact trajectory observables reach size 6, matched global bounds under buffered dynamics reach size 16, and static CMI reaches size 32. Several radius-four global intervals still straddle 0.05. Uniform low-noise spatial decay and the size dependence of the smallest successful buffer remain open.
+Completed sizes depend on the observable. Deterministic full-state distances reach size 4 under exact reductions, exact trajectory observables reach size 6, the matched two-input experiment reaches size 16, and low-noise stationary-input drift and static CMI reach size 40. Several radius-four global intervals still straddle 0.05. Uniform low-noise spatial decay and the size dependence of the smallest successful buffer remain open.

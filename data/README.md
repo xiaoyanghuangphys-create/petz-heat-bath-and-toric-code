@@ -2,6 +2,21 @@
 
 All times use rate one per physical edge. Probabilities include both values of the unobserved homology bit. Concentrations and uncertainties are dimensionless except for the annular information, which is in nats. Each run script names its CSV columns and configuration.
 
+## Low-noise stationary-input experiment
+
+The primary dynamical sweep uses sizes 32 and 40, radii five through eight and equal noise rates 0.02. The 48-row joint table reports lower and upper bounds on target drift plus an upper bound on the isolated rotation at times 1, 2, 3, 4, 6 and 8. At radius eight and time four the drift upper limits are 0.0420 and 0.0628, respectively, rounded outwards. Use the joint table for cross-size, cross-radius or cross-time claims. [Joint limits](ll_drift_limits.csv) · [Method-specific limits](ll_drift_upper_methods.csv)
+
+| File group | Measurements |
+| --- | --- |
+| `ll_stationary_raw`, `large_kl_reversal*` | Forward and time-reversed stationary path comparisons, with an independent radius-eight confirmation. |
+| `ll_holding*`, `ll_endpoint*`, `ll_guided_endpoint*`, `ll_planted*` | Endpoint likelihood and overlap scores. Inner histories at a shared endpoint are dependent. The sampled unit for confidence bounds is the independent outer endpoint. |
+| `ll_stationary_witness`, `ll_stationary_geometry`, `ll_stationary_long_pairs`, `ll_stationary_score_witness*`, `ll_contour` | Measurement counts, decoder checks, fitted observables and analytic contour controls for drift lower bounds and auxiliary diagnostics. |
+| `large_kl_bounds`, `large_kl_outer.csv.gz`, `large_kl_validation` | All-edge conditional information, initial trace-speed estimates and independent checks of both full and buffered probabilities. The static grid has 14 nonwrapping cells spanning sizes 20–40. |
+
+The plotting command reads the committed raw scores and tabulated measurements. The full driver writes regenerated packed trajectories to a fresh temporary directory and prints its path. [Reproduction driver](../scripts/reproduce_ll_study.sh) · [Methods and figures](../report/ll_stationary_study.pdf)
+
+## Earlier experiments
+
 | Files | Contents |
 | --- | --- |
 | `dynamics_l2`, `dynamics_l3`, `dynamics_l3_extra` | Deterministic full-label offset evolution. Edge 0 is horizontal and edge 1 vertical. `D` is trace distance to target, `D_to_exact` compares simultaneous buffered and exact states, and the squared population and coherence columns add to squared `E2`. Blank relative values indicate negligible initial error. |

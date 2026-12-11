@@ -1,0 +1,71 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.84in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,xcolor}
+\definecolor{teal}{HTML}{146B70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Finite-time drift of a low-noise toric-code target}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em}
+\newcommand{\dr}{D_{\mathrm{drift}}}\newcommand{\di}{D_{\mathrm{disturbance}}}
+\newcommand{\tv}{\operatorname{TV}}\newcommand{\E}{\mathbb E}
+\begin{document}
+{\LARGE\bfseries Finite-time drift of a low-noise toric-code target}\par
+{\large Buffered Petz dynamics at radii five through eight}\par
+Computational research note \hfill 11 December 2026
+
+\section*{How long does the target stay close?}
+At equal physical noise rates $p_X=p_Z=0.02$, a radius-eight bath keeps the complete target within global trace distance $0.0432$ at each measured time $t=1,2,3,4$ on the $32\times32$ torus. At $t=4$ the corresponding bound is $0.0628$ on the $40\times40$ torus. By this same time the distinguishability of a local $\pi/2$ rotation about $Y$ has fallen by at least a factor of four on both sizes. Each edge rings once per unit time on average.
+
+The low-noise target $\sigma$ is obtained by applying independent physical $X$ and $Z$ errors to a pure toric-code ground state with two fixed, commuting vertical logical parities. Its complete stabilizer-label law $q$ includes both observed logical bits and every syndrome. Let $P_t=\exp(t\mathcal L_r^*)$ for one fixed buffer radius. We measure $\dr(t)=\tfrac12\|P_t\sigma-\sigma\|_1$. Because this trajectory is diagonal, its quantum trace distance equals total variation on the complete label. The table reports simultaneous 95\% bounds, rounded outwards. A lower endpoint displayed as zero can include a positive bound smaller than the tabulated precision.
+\begin{center}
+\begin{tabular}{c@{\quad}cc@{\qquad}cc}
+\toprule &\multicolumn{2}{c}{$L=32$} &\multicolumn{2}{c}{$L=40$}\\
+Radius & $t=4$ & $t=8$ & $t=4$ & $t=8$\\\midrule
+5 &$[.2674,.8899]$&$[.4041,.9914]$ &$[.2630,.9584]$&$[.4489,.9999]$\\
+6 &$[.0321,.4693]$&$[.0538,.6819]$ &$[.0700,.6258]$&$[.1193,.8596]$\\
+7 &$[0,.1455]$&$[.0045,.2326]$ &$[0,.1958]$&$[.0047,.3291]$\\
+8 &$[0,.0420]$&$[0,.0763]$ &$[0,.0628]$&$[0,.1086]$\\\bottomrule
+\end{tabular}
+\end{center}
+At both $t=4$ and $t=8$, the radius-eight upper limit lies below the radius-five lower limit on each torus. Radius six also exceeds $0.05$ by $t=8$ on both. Radius seven remains unresolved at this tolerance. At $L=40,r=8$ we can establish $\dr(2)\le0.0334$ and $\dr(4)\le0.0628$. At $t=8$ the radius-eight intervals include $0.05$ on both sizes. These data resolve a finite-time buffer effect. An exact minimum radius and its scaling with $L$ remain undetermined.
+
+\section*{What happens at infinite time?}
+For every tested radius on these two tori, the invariant law reached from $\sigma$ has conditionally uniform logical parities. At the low-noise target the syndrome predicts those parities with near certainty. A deterministic counting argument on page~\pageref{sec:limit} gives $\lim_{t\to\infty}\dr(t)>0.7499999992$ at $L=32$ and $>0.749999999994$ at $L=40$. Thus the small drift observed at early checkpoints has a finite holding time. We have no estimate for the time at which logical randomization sets in.
+
+\newpage
+\section*{Global distances on the measured time grid}
+\begin{center}\includegraphics[width=.88\linewidth]{../figures/ll_large_radius_drift.pdf}\end{center}
+The endpoints of each bar bound the same full-state distance. The bottom panels enlarge the range near the $0.05$ tolerance. Upper limits may move down as well as up when different measurements are available. Drift from the original target need not be monotone, so a checkpoint result alone gives no continuous-time guarantee.
+
+The isolated rotation is $\di(t)=\tfrac12\|P_t(U\sigma U^\dagger)-P_t\sigma\|_1$, $U=\exp(-i\pi Y_e/4)$ on one horizontal edge. The initial distance lies in $[0.6658,0.6789]$. At radius eight its upper bounds at $t=4,8$ are respectively $0.1514,0.1464$ on size 32 and $0.1615,0.1510$ on size 40. They include the population and coherence contributions. Contraction extends each disturbance upper bound to later times. Whether this full distance reaches $0.05$ within eight updates per edge is unresolved. Using the triangle inequality, the corresponding upper limits on recovery relative to the original target at $t=4$ are $0.1933$ and $0.2242$. Recovery and the isolated rotation have separate panels in the accompanying figure. All new forward trajectories began at the target.
+\begin{center}\includegraphics[width=.88\linewidth]{../figures/ll_large_radius_rotation.pdf}\end{center}
+
+\newpage
+\section*{Measuring drift with target-initialized paths}
+The torus has $N=2L^2$ edge qubits. The patch $Q_r(e)$ is the union of separately grown primal and dual line-graph balls around edge $e$. Each patch is contractible here, has $(2r+1)^2$ edges, and satisfies $4r\le L$. The diagonal action of the buffered Petz channel at a clock ring resamples the four labels in the edge's Pauli orbit with the relative target weights after erasure of the patch exterior. The two binary species conditionals factor given the shared physical edge. Rates are computed using signed Pfaffians with the appropriate toric homology projection. Starting at independent Bernoulli physical errors samples the unrestricted target exactly. A sparse update to the clean inverse reduces the cost of repeatedly evaluating the patch conditionals. Physical representatives may be shortened by stabilizers without changing their complete label.
+
+\textbf{Upper bounds.} Write $\nu_t=P_tq$ and draw $s\sim q$. In a reverse history beginning at $s$, let $u$ be its other endpoint. Write $W=q(u)\Pr(\text{forward marks}\mid u)/[q(s)\Pr(\text{reverse marks}\mid s)]$; forward marks always use the physical radius. The Poisson clock factors cancel. Summing gives $\E[W\mid s]=\nu_t(s)/q(s)$. For $k$ independent reverse histories with mean weight $\overline W$,
+\[
+ \dr(t)=\E_q(1-\nu_t/q)_+\le\E(1-\overline W)_+ .
+\]
+Averaging histories before taking the positive part removes fluctuations that affect a single path. We used up to 12 histories with the same buffer and, separately at $r=8$, eight with a radius-ten proposal and the exact likelihood adjustment. A second construction plants a forward target history among 23 reverse histories. Its joint density relative to drawing the endpoint from $q$ and all histories in reverse is $\overline W$. This gives the complementary upper score $(1-1/\overline W)_+$ under the planted law. Additional bounds use forward/reverse path TV. All these scores bound the endpoint distance in expectation. Their sample means estimate those upper functionals.
+
+\textbf{Lower bounds.} A label measurement witnesses drift whenever its event probabilities differ. We used a fixed minimum-length defect pairing in each species. The event is a decoded logical mismatch or a pair of length at least $k$, tested for $k=3,\ldots,8$. For example, at $r=6,t=8,k=5$ this event occurred on 52 of 512 size-32 and 68 of 384 size-40 endpoints. It occurred on zero of 2,048 and zero of 1,536 target draws. Targets at a common size can be pooled across the four independent radius batches. Decoding is used solely as a measurement of an evolved or target sample. Local defect-isolation and decoded-parity witnesses also enter the lower limits.
+
+\textbf{Statistical scope.} Each independent outer endpoint contributes one score or binary outcome per method and checkpoint. The error budget is $0.037$ for the seven bounded-score families and $0.012$ for the three witness families. Each family divides its budget over its table entries. The upper-mean test inverts a mixture of five products of nonnegative linear bets. Under a proposed lower bound on the distance every upper score has expectation at least that bound, so independent cohorts can contribute even with different score means. Binary bounds use exact one-sided binomial intervals. The union bound allows shared samples across times and methods. We tighten drift upper bounds using $\dr(s+t)\le\dr(s)+\dr(t)$, and disturbance upper bounds using contraction. These confidence statements concern sampling and rely on the numerical transition probabilities. Unresolved terminal likelihoods receive conservative values and no run is discarded.
+
+\newpage
+\section*{Local relaxation and the limiting law}\label{sec:limit}
+Write $h$ for the shift induced by $Y_e$. Initially the rotation consists of the population mixture $(q+q_h)/2$ and one coherent offset sector. On a clock schedule containing a core hit, translating the portion of a population path before the first hit by $h$ pairs two histories with the same endpoint. If $\psi_i$ is the ratio of their conditional transition products, set $\psi_i=0$ when there is no hit. The shifted, hit part of the evolved law is an endpoint submeasure with planted-history density ratio $\sum W_i\psi_i/\sum W_i$. The remaining coherence dies at a core hit and contributes at most $e^{-t}/2$ by trace contraction. Consequently,
+\[
+ \di(t)\le\tfrac12\!\left\{\E_{\mathrm{plant}}\!\left(1-
+ \frac{\sum_i W_i\psi_i}{\sum_i W_i}\right)_+ +e^{-t}\right\}.
+\]
+This uses the same histories as the drift calculation. At $t=0$ the two-label rotation blocks give $\di(0)=\tv(q,q_h)/\sqrt2$. Measuring the two checks incident to the core per species gives the lower bound $0.6658142$. The two flipped physical Bernoulli bits give the upper bound $0.96/\sqrt2$ by data processing.
+
+\textbf{Limiting law.} A winding string in the exterior of every patch toggles either measured logical parity while preserving the full syndrome. Exterior erasure therefore makes each patch transition equivariant under either logical shift. Every edge-orbit outcome has positive probability, and the edge shifts generate all complete labels. Irreducibility then forces the unique limiting diagonal law to be uniform on the four logical choices given any syndrome. The event that both logical bits agree with minimum-weight decoding has limiting probability $1/4$ and target probability at least $(1-b_L)^2$, where $b_L$ bounds the one-species failure probability.
+
+A decoder failure requires a simple odd-winding cycle with faults on at least half its edges. For each length $j\le256$ we bound its multiplicity by $L^2c_j/(2j)$, with $c_j$ the number of nonbacktracking walks joining opposite sheets on the periodic double cover. We multiply by the binomial half-fault tail. Longer walks contribute at most $2 L^2(0.84)^{257}/[3(257)(1-0.84)]$. Exact integer counts and rational tails give $b_{32}<3.982\,10^{-10}$ and $b_{40}<2.542\,10^{-12}$. The resulting lower bound $(1-b_L)^2-1/4$ applies to every radius studied at these sizes. For background on the decoding contour argument see \href{https://arxiv.org/abs/quant-ph/0110143}{Dennis, Kitaev, Landahl and Preskill}.
+
+\textbf{Numerical checks and reproduction.} We checked 24 endpoint log probabilities on evolved configurations against full-matrix contractions (maximum absolute discrepancy $9.1\,10^{-13}$). Small-torus enumeration verifies the planted endpoint identities and the change of reverse proposal. Eleven of 49,152 path-start masses in the planted calculation were unresolved and treated conservatively. As a static cross-check we evaluated 14 nonwrapping size/radius combinations from $L=20$ to 40. At $L=32$ the mean two-species conditional KL per edge fell from $(5.29\pm0.22)10^{-4}$ to $(5.49\pm1.4)10^{-6}$ nats between $r=5$ and 8 (one standard error). Rare events make initial trace-speed estimates unsuitable for a $0.05$ decision. A uniform exponential upper bound on per-edge KL would imply a sufficient $r=O(\log L)$ at fixed time via $\dr\le\sqrt{Nt\,\overline I_r/2}$. The data do not establish that hypothesis or the scaling of the minimum radius.
+
+From the repository root run \texttt{bash scripts/reproduce\_ll\_study.sh plots} to rebuild the bounds and figures, or replace \texttt{plots} by \texttt{full} to rerun the simulations. Per-configuration seeds, physical upper bounds, method scores and validation data accompany the report.
+\end{document}

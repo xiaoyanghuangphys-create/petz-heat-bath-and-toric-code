@@ -1,5 +1,24 @@
 # What the all-edge Petz dynamics recovers
 
+## Low-noise target drift on sizes 32 and 40
+
+We evolved the unperturbed target under the fixed buffered generator with equal noise rates 0.02 and radii five through eight. All eight dynamical size/radius combinations satisfy `4r ≤ L`. Bounds below cover global trace distance jointly at 95% confidence. Time is measured in mean updates per edge. The upper limits also cover uncertainty from finite sampling of the endpoint likelihoods. [Large-radius research note](report/ll_stationary_study.pdf) · [All times and radii](data/ll_drift_limits.csv)
+
+| Size | Radius-five drift at time 8 | Radius-eight drift at time 4 | Radius-eight drift at time 8 | Isolated rotation at time 4, radius eight |
+| ---: | ---: | ---: | ---: | ---: |
+| 32 | ≥ 0.4041 | ≤ 0.0420 | ≤ 0.0763 | ≤ 0.1514 |
+| 40 | ≥ 0.4489 | ≤ 0.0628 | ≤ 0.1086 | ≤ 0.1615 |
+
+At a drift tolerance of 0.05, radius eight passes on both sizes at times one and two, and also at times three and four on size 32. At time eight, radii five and six fail at both sizes, while the intervals for radii seven and eight still straddle the threshold. These checkpoint comparisons leave the minimum radius for holding through time eight unresolved. The stationary-input trajectories also yield a bound on dissipation of the original rotation. Its initial global distance is at least 0.6658, so both sizes lose more than three quarters of the initial distance by time four. [Rotation and recovery figures](figures/ll_large_radius_rotation.pdf) · [Likelihood and path-overlap derivation](report/ll_planted.md)
+
+The limiting state has a separate obstruction. Every tested patch admits exterior winding strings that flip each logical parity while preserving the syndrome. The unique limiting population law therefore has two conditionally uniform logical bits. An explicit low-noise decoder-failure bound gives limiting drift greater than 0.7499999992 on both sizes. The measurements constrain early holding times and leave the onset time of this logical randomization open. [Logical-symmetry proof and contour count](report/ll_contour.md)
+
+The main forward, single-history, repeated-endpoint, guided and planted batches used 170, 1,178, 2,571, 5,664 and 2,355 summed worker-seconds respectively. These are elapsed times summed over concurrent batches. The full-matrix cross-check agreed with all 24 sampled evolved log probabilities within $9.1\times10^{-13}$. Static all-edge averages show a strong drop in conditional information with radius. Their rare-event trace-speed estimates had too much uncertainty to resolve the holding criterion. [Numerical checks](data/ll_endpoint_validation.csv) · [Static measurements](report/large_kl.md)
+
+![Global stationary-input drift for radii five through eight](figures/ll_large_radius_drift.png)
+
+## Exact recovery under the unbuffered generator
+
 A CPTP disturbance on a correctable edge set has zero overlap with every purely logical coherence sector of the noisy pure codeword. Each exact update preserves that restriction. The population gap, finite-energy bound on other coherences and a local warmness estimate give a recovery time uniform in system size for fixed support, fixed positive noise rates and fixed accuracy. This conclusion holds in the asymmetric rectangles with slow global mixing and on the putative critical lines. The proof and its constants appear in Eq. (2) of the [report](report/recovery.pdf).
 
 The exponential bound is one-sided. Observed decay exponents and crossing times can depend strongly on size, noise orientation and disturbance. The finite-range generator uses a different conditional distribution at every edge and can move equilibrium appreciably.
@@ -21,7 +40,7 @@ At low noise, all four radii fail target accuracy at both larger sizes on the pr
 
 **A finite-size change is resolved at a looser tolerance.** At low noise and tolerance 0.25, radius four is the minimum positive successful radius on size 8. On size 16 every tested radius fails. This comparison also holds for any tolerance from 0.2446 to 0.3850 under the joint bounds. We chose this tolerance range after inspecting the simultaneous intervals. Wrapping on size 8 affects its interpretation. [Checkpoint peak bounds](data/buffer_holding_peaks.csv)
 
-**Scaling.** Excluding all radii up to a given value places the minimum above that value. A radius that passes supplies an upper limit. We did not fit a slope to unresolved minima. Uniform exponential decay of the one-edge conditional information would give a logarithmic sufficient radius for drift. The numerical exclusions provide neither a matching lower law nor evidence for a particular asymptotic size dependence. The most discriminating missing measurements are non-wrapping radii above four on the low-noise tori and tighter high-noise upper bounds near 0.05. [Annular information and the global drift bound](report/path_kl.md)
+**Scaling.** Excluding all radii up to a given value places the minimum above that value. A radius that passes supplies an upper limit. We did not fit a slope to unresolved minima. Uniform exponential decay of the one-edge conditional information would give a logarithmic sufficient radius for drift. The numerical exclusions provide neither a matching lower law nor evidence for a particular asymptotic size dependence. The low-noise extension above addresses nonwrapping radii five through eight. Tighter bounds near 0.05 would further constrain the minimum. [Annular information and the global drift bound](report/path_kl.md)
 
 **Precision and cost.** The time curves show upper and lower limits from coupling, held-out measurements and history-register trace norms. The inner-sampling gap can dominate the outer standard error, especially after many updates. Deterministic full-state validation includes the coherent channel and all three comparisons. In this run a full two-state history calculation took roughly 2–70 seconds per size/rate/radius/time cell with 2 and 8 inner histories, sharing the same draws. A 16,384-pair confirmation at one time took 30–278 seconds per setting. Refinements use more histories and record independent-shard timings. [Validation](data/global_paths_validation.csv) · [Coupling derivation](report/coupling_bounds.md) · [Measurement design](report/buffer_measurements.md) · [Scalar drift inference](report/scalar_drift.md)
 
