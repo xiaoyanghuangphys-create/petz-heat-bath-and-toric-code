@@ -1,0 +1,29 @@
+{
+  "output": "data/dynamics_smoke.csv",
+  "runs": [
+    {
+      "L": 2,
+      "algorithm": "full",
+      "channels": [
+        "reset"
+      ],
+      "radii": [
+        null,
+        1
+      ],
+      "edges": [
+        0
+      ],
+      "rates": [
+        [
+          0.02,
+          0.02
+        ]
+      ],
+      "times": [
+        0,
+        1
+      ]
+    }
+  ]
+}

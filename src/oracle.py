@@ -134,10 +134,17 @@ class ProbabilityOracle:
     original label space including the erased uniform degrees of freedom.
     """
 
-    def __init__(self, lat, pX, pZ, cache_size=2048):
+    def __init__(self, lat, pX, pZ, cache_size=2048, backend="transfer"):
         self.lat = lat
         self.rates = {s: edge_rates(lat, p) for s, p in (("X", pX), ("Z", pZ))}
-        self._cached = lru_cache(maxsize=cache_size)(self._contract)
+        if backend not in ("transfer", "pfaffian"):
+            raise ValueError("backend must be transfer or pfaffian")
+        evaluator = self._contract
+        if backend == "pfaffian":
+            from functools import partial
+            from .pfaffian import logq
+            evaluator = partial(logq, self)
+        self._cached = lru_cache(maxsize=cache_size)(evaluator)
         self._spin_edges = {}
         for species in self.rates:
             # Horizontal bond (x,y)->(x+1,y), vertical (x,y)->(x,y+1).

@@ -1,0 +1,7 @@
+{
+  "seed": 643456,
+  "config": "configs/nested.json",
+  "elapsed_seconds": 16.791234208,
+  "python": "3.9.6",
+  "numpy": "2.0.2"
+}

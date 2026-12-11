@@ -1,0 +1,123 @@
+{
+  "seed": 7034635,
+  "plans": [
+    {
+      "backend": "path",
+      "L": 6,
+      "noise": [
+        0.495,
+        0.02
+      ],
+      "radii": [
+        null
+      ],
+      "jobs": [
+        {
+          "method": "forward",
+          "channels": [
+            "reset"
+          ],
+          "n": 384,
+          "times": [
+            0,
+            0.25,
+            0.5,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "backend": "path",
+      "L": 6,
+      "noise": [
+        0.495,
+        0.02
+      ],
+      "radii": [
+        1
+      ],
+      "jobs": [
+        {
+          "method": "forward",
+          "channels": [
+            "reset",
+            "identity"
+          ],
+          "n": 1536,
+          "times": [
+            0,
+            0.25,
+            0.5,
+            1,
+            2,
+            4,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "backend": "path",
+      "L": 8,
+      "noise": [
+        0.02,
+        0.02
+      ],
+      "radii": [
+        1,
+        2
+      ],
+      "jobs": [
+        {
+          "method": "forward",
+          "channels": [
+            "reset",
+            "identity"
+          ],
+          "n": 1024,
+          "times": [
+            0,
+            0.25,
+            0.5,
+            1,
+            2,
+            4,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "backend": "path",
+      "L": 8,
+      "noise": [
+        0.109,
+        0.109
+      ],
+      "radii": [
+        1,
+        2
+      ],
+      "jobs": [
+        {
+          "method": "forward",
+          "channels": [
+            "rotation",
+            "identity"
+          ],
+          "n": 1024,
+          "times": [
+            0,
+            0.25,
+            0.5,
+            1,
+            2,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  ]
+}

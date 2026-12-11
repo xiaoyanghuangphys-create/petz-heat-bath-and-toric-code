@@ -1,0 +1,85 @@
+{
+  "seed": 643456,
+  "plans": [
+    {
+      "L": 2,
+      "noise": [
+        0.2,
+        0.2
+      ],
+      "radius": null,
+      "t": 0.5,
+      "channel": "rotation",
+      "n": 1536,
+      "inner": [
+        4,
+        16,
+        64
+      ]
+    },
+    {
+      "L": 2,
+      "noise": [
+        0.2,
+        0.2
+      ],
+      "radius": 1,
+      "t": 1,
+      "channel": "reset",
+      "n": 1536,
+      "inner": [
+        4,
+        16,
+        64
+      ]
+    },
+    {
+      "L": 4,
+      "noise": [
+        0.2,
+        0.2
+      ],
+      "radius": null,
+      "t": 0.5,
+      "channel": "rotation",
+      "n": 1024,
+      "inner": [
+        4,
+        16,
+        64
+      ]
+    },
+    {
+      "L": 4,
+      "noise": [
+        0.2,
+        0.2
+      ],
+      "radius": null,
+      "t": 1,
+      "channel": "reset",
+      "n": 1024,
+      "inner": [
+        4,
+        16,
+        64
+      ]
+    },
+    {
+      "L": 4,
+      "noise": [
+        0.2,
+        0.2
+      ],
+      "radius": 1,
+      "t": 1,
+      "channel": "reset",
+      "n": 1024,
+      "inner": [
+        4,
+        16,
+        64
+      ]
+    }
+  ]
+}

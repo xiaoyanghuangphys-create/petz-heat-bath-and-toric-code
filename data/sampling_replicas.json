@@ -1,0 +1,10 @@
+{
+  "elapsed_seconds": 39.899961209,
+  "machine": "arm64",
+  "os": "Darwin",
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "config": "configs/sampling_replicas.json",
+  "seed": 612594
+}

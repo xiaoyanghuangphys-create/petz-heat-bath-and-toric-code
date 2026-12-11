@@ -1,0 +1,31 @@
+{
+  "output": "data/asymmetric_reset_L3.csv",
+  "L": 3,
+  "rates": [
+    [
+      0.02,
+      0.5
+    ]
+  ],
+  "edges": [
+    0
+  ],
+  "channels": [
+    "reset"
+  ],
+  "radii": [
+    null
+  ],
+  "times": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+  ]
+}

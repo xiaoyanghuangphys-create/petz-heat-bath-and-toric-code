@@ -1,0 +1,57 @@
+{
+  "seed": 612594,
+  "plans": [
+    {
+      "L": 4,
+      "noise": [
+        0.2,
+        0.2
+      ],
+      "radii": [
+        null
+      ],
+      "jobs": [
+        {
+          "method": "backward",
+          "channels": [
+            "rotation"
+          ],
+          "n": 8192,
+          "copies": 16,
+          "times": [
+            0.5,
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "L": 4,
+      "noise": [
+        0.2,
+        0.2
+      ],
+      "radii": [
+        1
+      ],
+      "jobs": [
+        {
+          "method": "backward",
+          "channels": [
+            "identity",
+            "reset"
+          ],
+          "n": 4096,
+          "copies": 8,
+          "times": [
+            1,
+            2,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+L,method,repeats,seconds_per_call,traced_peak_bytes,entries
+2,"positive strip, one label",4,9.742700000000062e-05,5128,1
+2,"positive table, all labels",4,2.50522499999975e-05,1560,16
+2,"FWHT, all labels",4,4.200000000000037e-05,2264,16
+3,"positive strip, one label",4,0.00015495849999999992,5950,1
+3,"positive table, all labels",4,5.673949999999983e-05,21480,512
+3,"FWHT, all labels",4,0.00018769775000000016,18744,512
+4,"positive strip, one label",4,0.00018711475000000172,8212,1
+4,"positive table, all labels",4,0.002946895750000001,2622448,65536
+4,"FWHT, all labels",4,0.01865180225,2164680,65536
+6,"positive strip, one label",4,0.0004930312499999978,63352,1
+8,"positive strip, one label",4,0.004510437500000006,931076,1
+10,"positive strip, one label",4,0.08989915625000001,12622944,1

@@ -69,9 +69,6 @@ def logq(oracle, species, label, region=None):
     lat = oracle.lat
     rep = lat.representative(species, int(label))
     bits = [(rep >> e) & 1 for e in range(lat.N)]
-    p = np.broadcast_to(oracle.rates[species], (lat.N,)).copy()
-    if region is not None:
-        kept = np.zeros(lat.N, dtype=bool)
-        kept[list(region)] = True
-        p[~kept] = .5
+    from .oracle import edge_rates
+    p = edge_rates(lat, oracle.rates[species], region)
     return log_probability(lat.L, species, bits, p)

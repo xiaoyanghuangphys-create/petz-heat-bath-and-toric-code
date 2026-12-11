@@ -1,0 +1,37 @@
+{
+  "output": "data/dynamics_uniform.csv",
+  "L": 4,
+  "rates": [
+    [
+      0.5,
+      0.02
+    ],
+    [
+      0.02,
+      0.5
+    ]
+  ],
+  "edges": [
+    0
+  ],
+  "channels": [
+    "identity",
+    "rotation",
+    "reset",
+    "damping",
+    "bitflip"
+  ],
+  "radii": [
+    null,
+    1,
+    2
+  ],
+  "times": [
+    0,
+    0.5,
+    1,
+    2,
+    4,
+    8
+  ]
+}

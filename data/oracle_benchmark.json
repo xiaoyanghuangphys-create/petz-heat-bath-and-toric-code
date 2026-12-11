@@ -1,0 +1,21 @@
+{
+  "python": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]",
+  "numpy": "2.0.2",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "config": {
+    "sizes": [
+      2,
+      3,
+      4,
+      6,
+      8,
+      10
+    ],
+    "queries": 4,
+    "rate": 0.2,
+    "seed": 66391021,
+    "output": "data/oracle_benchmark.csv"
+  },
+  "memory": "Python tracemalloc peak during separate call; excludes process baseline and untraced native allocations."
+}

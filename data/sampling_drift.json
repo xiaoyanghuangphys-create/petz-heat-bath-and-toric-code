@@ -1,0 +1,10 @@
+{
+  "elapsed_seconds": 75.218890792,
+  "machine": "arm64",
+  "os": "Darwin",
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "config": "configs/sampling_drift.json",
+  "seed": 34587121
+}

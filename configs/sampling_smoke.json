@@ -1,0 +1,40 @@
+{
+  "seed": 8232341,
+  "plans": [
+    {
+      "L": 2,
+      "noise": [
+        0.2,
+        0.2
+      ],
+      "radii": [
+        null,
+        1
+      ],
+      "jobs": [
+        {
+          "method": "forward",
+          "channels": [
+            "rotation"
+          ],
+          "n": 256,
+          "times": [
+            0,
+            0.25
+          ]
+        },
+        {
+          "method": "backward",
+          "channels": [
+            "rotation"
+          ],
+          "n": 512,
+          "times": [
+            0,
+            0.25
+          ]
+        }
+      ]
+    }
+  ]
+}

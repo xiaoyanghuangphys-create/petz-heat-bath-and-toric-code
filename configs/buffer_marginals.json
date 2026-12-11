@@ -1,0 +1,49 @@
+{
+  "output": "data/buffer_marginals.csv",
+  "L": 4,
+  "rates": [
+    [
+      0.02,
+      0.02
+    ],
+    [
+      0.495,
+      0.495
+    ],
+    [
+      0.495,
+      0.02
+    ],
+    [
+      0.02,
+      0.495
+    ],
+    [
+      0.109,
+      0.109
+    ]
+  ],
+  "channels": [
+    "identity",
+    "rotation",
+    "bitflip",
+    "damping",
+    "reset"
+  ],
+  "edges": [
+    0,
+    1
+  ],
+  "radii": [
+    1,
+    2
+  ],
+  "times": [
+    0,
+    0.5,
+    1,
+    2,
+    4,
+    8
+  ]
+}

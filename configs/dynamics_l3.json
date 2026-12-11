@@ -1,0 +1,47 @@
+{
+  "output": "data/dynamics_l3.csv",
+  "runs": [
+    {
+      "L": 3,
+      "algorithm": "full",
+      "channels": [
+        "rotation",
+        "reset",
+        "identity"
+      ],
+      "radii": [
+        null,
+        1
+      ],
+      "edges": [
+        0
+      ],
+      "rates": [
+        [
+          0.02,
+          0.02
+        ],
+        [
+          0.495,
+          0.495
+        ],
+        [
+          0.495,
+          0.02
+        ],
+        [
+          0.109,
+          0.109
+        ]
+      ],
+      "times": [
+        0,
+        0.5,
+        1,
+        2,
+        4,
+        8
+      ]
+    }
+  ]
+}

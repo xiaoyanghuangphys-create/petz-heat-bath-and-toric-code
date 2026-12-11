@@ -1,0 +1,98 @@
+{
+  "seed": 34587121,
+  "plans": [
+    {
+      "backend": "path",
+      "L": 8,
+      "noise": [
+        0.02,
+        0.02
+      ],
+      "radii": [
+        1,
+        2
+      ],
+      "jobs": [
+        {
+          "method": "forward",
+          "channels": [
+            "identity"
+          ],
+          "mean_checks": true,
+          "n": 4096,
+          "times": [
+            0,
+            0.5,
+            1,
+            2,
+            4,
+            8,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "backend": "path",
+      "L": 8,
+      "noise": [
+        0.109,
+        0.109
+      ],
+      "radii": [
+        1,
+        2
+      ],
+      "jobs": [
+        {
+          "method": "forward",
+          "channels": [
+            "identity"
+          ],
+          "mean_checks": true,
+          "n": 4096,
+          "times": [
+            0,
+            0.5,
+            1,
+            2,
+            4,
+            8,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "backend": "path",
+      "L": 12,
+      "noise": [
+        0.02,
+        0.02
+      ],
+      "radii": [
+        1,
+        2
+      ],
+      "jobs": [
+        {
+          "method": "forward",
+          "channels": [
+            "identity"
+          ],
+          "mean_checks": true,
+          "n": 512,
+          "times": [
+            0,
+            0.5,
+            1,
+            2,
+            4,
+            8,
+            16
+          ]
+        }
+      ]
+    }
+  ]
+}
